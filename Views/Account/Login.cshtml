@@ -1,0 +1,77 @@
+@model Admission_Portal.Models.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Student Sign In";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-5">
+            <div class="card card-glass p-4 p-md-5 border-0 shadow-lg">
+                <div class="text-center mb-4">
+                    <img src="~/images/lokmanya_logo.png" alt="Lokmanya College" class="mb-3" style="height: 60px; width: auto; object-fit: contain;" />
+                    <h3 class="fw-bold mb-1">Student Sign In</h3>
+                    <p class="text-muted small">Access your Admission Dashboard & Status Tracker</p>
+                </div>
+
+                <form asp-action="Login" method="post" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2 mb-3 border-0"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label-custom">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope text-muted"></i></span>
+                            <input asp-for="Email" class="form-control form-control-custom border-start-0" placeholder="student@example.com" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between">
+                            <label asp-for="Password" class="form-label-custom">Password</label>
+                        </div>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                            <input asp-for="Password" class="form-control form-control-custom border-start-0" placeholder="••••••••" type="password" id="passwordInput" />
+                            <button class="btn btn-light border border-start-0 text-muted" type="button" onclick="togglePassword()">
+                                <i class="bi bi-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label small text-muted">Remember my account</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-custom w-100 py-2.5 justify-content-center fw-bold shadow-sm">
+                        <i class="bi bi-box-arrow-in-right"></i> Sign In to Student Portal
+                    </button>
+                </form>
+
+                <div class="text-center mt-4 pt-3 border-top">
+                    <p class="small text-muted mb-0">
+                        New student applying for 2026? 
+                        <a asp-action="Register" class="fw-bold text-primary text-decoration-none ms-1">Registration</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('passwordInput');
+            const icon = document.getElementById('toggleIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
+}

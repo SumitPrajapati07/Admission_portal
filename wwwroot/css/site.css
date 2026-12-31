@@ -1,0 +1,672 @@
+/* ==========================================================================
+   Lokmanya College Admission Portal - Minimalist Academic Design System
+   Color Palette Inspired Directly by the Lokmanya College Emblem:
+   - Primary: Deep Scholastic Navy Blue (#0D3B5C) [Logo Shield & Flame Plume]
+   - Accent: Warm Terracotta Flame / Vermilion (#E84A27) [Logo Book & Banner]
+   - Canvas: Crisp Minimalist Slate / Off-White (#F8FAFC)
+   - Surface: Pure Clean White (#FFFFFF)
+   - Border: Subtle Refined Slate (#E2E8F0)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Lokmanya College Logo Brand Tokens */
+    --primary: #0D3B5C;
+    --primary-hover: #082840;
+    --primary-light: #F0F5FA;
+    --primary-subtle: #DCE8F2;
+    --primary-dark: #071E32;
+    
+    --accent: #E84A27;
+    --accent-hover: #CF3A19;
+    --accent-light: #FFF4F0;
+    --accent-subtle: #FDDCD4;
+    
+    --secondary: #1E4E79;
+    --secondary-light: #EFF6FC;
+    
+    /* Functional Status Tokens (Clean & Minimal) */
+    --success: #0F766E;
+    --success-light: #F0FDFA;
+    --warning: #D97706;
+    --warning-light: #FFFBEB;
+    --danger: #DC2626;
+    --danger-light: #FEF2F2;
+    --info: #0284C7;
+    --info-light: #F0F9FF;
+    
+    /* Neutrals & Surfaces */
+    --dark: #071E32;
+    --dark-muted: #334155;
+    --light: #F8FAFC;
+    --surface: #FFFFFF;
+    --surface-alt: #F1F5F9;
+    --border: #E2E8F0;
+    --border-hover: #CBD5E1;
+    
+    /* Refined, Minimalist Shadows */
+    --shadow-xs: 0 1px 2px 0 rgba(13, 59, 92, 0.04);
+    --shadow-sm: 0 2px 4px 0 rgba(13, 59, 92, 0.05);
+    --shadow-md: 0 4px 12px -2px rgba(13, 59, 92, 0.06), 0 2px 4px -2px rgba(13, 59, 92, 0.04);
+    --shadow-lg: 0 10px 24px -4px rgba(13, 59, 92, 0.08), 0 4px 8px -3px rgba(13, 59, 92, 0.03);
+    --shadow-xl: 0 18px 32px -6px rgba(13, 59, 92, 0.1);
+    
+    /* Radii */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-full: 9999px;
+    
+    /* Bootstrap 5 CSS Variable Overrides */
+    --bs-primary: #0D3B5C;
+    --bs-primary-rgb: 13, 59, 92;
+    --bs-primary-text-emphasis: #082840;
+    --bs-primary-bg-subtle: #F0F5FA;
+    --bs-primary-border-subtle: #DCE8F2;
+    --bs-link-color: #0D3B5C;
+    --bs-link-hover-color: #E84A27;
+}
+
+/* Base Document Styles */
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F8FAFC;
+    color: #1E293B;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--dark);
+}
+
+/* Bootstrap Color Overrides */
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.text-primary {
+    color: var(--primary) !important;
+}
+
+.border-primary {
+    border-color: var(--primary) !important;
+}
+
+.bg-accent {
+    background-color: var(--accent) !important;
+}
+
+.text-accent {
+    color: var(--accent) !important;
+}
+
+.border-accent {
+    border-color: var(--accent) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-primary {
+    color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    background: transparent;
+}
+
+.btn-outline-primary:hover, .btn-outline-primary:focus {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+    color: #ffffff !important;
+}
+
+/* Minimal Top Announcement Bar */
+.announcement-bar {
+    background-color: #071E32;
+    color: #E2E8F0;
+    font-size: 0.82rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.announcement-bar a {
+    color: #CBD5E1;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.announcement-bar a:hover {
+    color: #FFFFFF;
+}
+
+.announcement-badge {
+    background: rgba(232, 74, 39, 0.18);
+    color: #FF8A65;
+    border: 1px solid rgba(232, 74, 39, 0.35);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+}
+
+/* Clean, Minimalist Navbar */
+.app-navbar {
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.25s ease;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.brand-logo .brand-title {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.28rem;
+    color: var(--primary);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+}
+
+.brand-logo .brand-subtitle {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    display: block;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.nav-link {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #475569 !important;
+    padding: 0.5rem 0.9rem !important;
+    border-radius: var(--radius-sm);
+    transition: all 0.18s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--primary) !important;
+    background: var(--primary-light);
+}
+
+/* Minimalist Hero Section with Logo-Derived Dark Navy Palette */
+.hero-gradient {
+    background: linear-gradient(150deg, #071E32 0%, #0D3B5C 65%, #134B73 100%);
+    color: #ffffff;
+    padding: 60px 0 54px;
+    border-bottom: 3px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-gradient::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(232, 74, 39, 0.12) 0%, transparent 65%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-gradient h1 {
+    color: #ffffff;
+}
+
+/* Clean Cards & Surfaces */
+.card-glass {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-glass:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-hover);
+}
+
+.card-feature {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    transition: all 0.2s ease;
+}
+
+.card-feature:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-md);
+}
+
+.card-feature .feature-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+}
+
+/* Dashboard Banner - Academic Minimalist */
+.dashboard-banner {
+    background: linear-gradient(135deg, #071E32 0%, #0D3B5C 100%);
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 3px solid var(--accent);
+    box-shadow: var(--shadow-md);
+}
+
+.dashboard-banner h2, .dashboard-banner h3 {
+    color: #ffffff;
+}
+
+/* Clean, Minimalist Buttons */
+.btn-primary-custom {
+    background-color: var(--primary);
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-xs);
+    transition: all 0.18s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary-custom:hover, .btn-primary-custom:focus {
+    background-color: var(--primary-hover);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-accent-custom {
+    background-color: var(--primary);
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-xs);
+    transition: all 0.18s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-accent-custom:hover, .btn-accent-custom:focus {
+    background-color: var(--primary-hover);
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-success-custom {
+    background-color: var(--success);
+    color: #ffffff !important;
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-xs);
+    transition: all 0.18s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-success-custom:hover, .btn-success-custom:focus {
+    background-color: #0d5f59;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-outline-custom {
+    background-color: #ffffff;
+    color: #334155 !important;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    transition: all 0.18s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-outline-custom:hover, .btn-outline-custom:focus {
+    background-color: var(--primary-light);
+    border-color: var(--primary-subtle);
+    color: var(--primary) !important;
+}
+
+/* Forms & Clean Input Fields */
+.form-control-custom, .form-select-custom {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 0.94rem;
+    color: #1e293b;
+    background-color: #ffffff;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    width: 100%;
+}
+
+.form-control-custom:focus, .form-select-custom:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 59, 92, 0.12);
+    outline: none;
+}
+
+.form-control-custom.is-invalid, .form-select-custom.is-invalid {
+    border-color: var(--danger) !important;
+    background-color: #fffbfa !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12) !important;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.form-label-custom {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #334155;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.field-error-message {
+    display: block;
+    color: var(--danger);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+.tab-error-badge {
+    font-size: 0.72rem;
+    padding: 0.2em 0.55em;
+    vertical-align: middle;
+}
+
+/* Nav Pills / Multi-step Form Tabs */
+.nav-pills .nav-link {
+    color: #475569;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    transition: all 0.18s ease;
+}
+
+.nav-pills .nav-link:hover:not(.active) {
+    color: var(--primary);
+    background-color: var(--primary-light);
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--primary) !important;
+    color: #ffffff !important;
+    box-shadow: var(--shadow-xs);
+}
+
+/* Minimal Stepper / Progress Track */
+.stepper-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin: 36px 0 20px;
+    position: relative;
+}
+
+.stepper-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 40px;
+    right: 40px;
+    height: 3px;
+    background: #E2E8F0;
+    z-index: 1;
+}
+
+.stepper-progress {
+    position: absolute;
+    top: 22px;
+    left: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    z-index: 2;
+    transition: width 0.5s ease;
+}
+
+.stepper-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    z-index: 3;
+}
+
+.stepper-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #CBD5E1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #64748B;
+    box-shadow: var(--shadow-xs);
+    transition: all 0.25s ease;
+}
+
+.stepper-item.completed .stepper-circle {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(13, 59, 92, 0.2);
+}
+
+.stepper-item.active .stepper-circle {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px var(--accent-light);
+}
+
+.stepper-item.rejected .stepper-circle {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: #ffffff;
+}
+
+.stepper-title {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #334155;
+    text-align: center;
+}
+
+.stepper-desc {
+    font-size: 0.74rem;
+    color: #64748B;
+    text-align: center;
+}
+
+/* Minimal Status Badges */
+.badge-status {
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-submitted {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-subtle);
+}
+
+.badge-underreview {
+    background: #FFFBEB;
+    color: #B45309;
+    border: 1px solid #FDE68A;
+}
+
+.badge-selected {
+    background: var(--success-light);
+    color: var(--success);
+    border: 1px solid #A7F3D0;
+}
+
+.badge-rejected {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+}
+
+/* Admission Letter Celebration Banner */
+.celebration-box {
+    background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%);
+    color: #ffffff;
+    border-radius: var(--radius-md);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    border-left: 4px solid #10B981;
+    box-shadow: var(--shadow-sm);
+}
+
+.celebration-box::after {
+    content: '🎓';
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 3.5rem;
+    opacity: 0.2;
+}
+
+/* Section Headers */
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 6px;
+    letter-spacing: -0.015em;
+}
+
+.section-subtitle {
+    color: #64748B;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+/* Document Upload Box */
+.upload-dropzone {
+    border: 2px dashed #CBD5E1;
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    text-align: center;
+    background: #F8FAFC;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.upload-dropzone:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+/* Minimalist Footer */
+footer {
+    margin-top: auto;
+    background-color: #071E32;
+    color: #94A3B8;
+    padding: 44px 0 24px;
+    font-size: 0.88rem;
+    border-top: 3px solid var(--accent);
+}
+
+footer h5, footer h6 {
+    color: #FFFFFF;
+    font-weight: 700;
+}
+
+footer a {
+    color: #CBD5E1;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+footer a:hover {
+    color: #FFFFFF;
+}
+
+/* Admin / Principal Dashboard Theme Alignment */
+.admin-dashboard-body {
+    background-color: #F8FAFC;
+}

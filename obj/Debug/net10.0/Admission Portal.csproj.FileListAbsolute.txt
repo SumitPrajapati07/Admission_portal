@@ -1,0 +1,133 @@
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.csproj.AssemblyReference.cache
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\rpswa.dswa.cache.json
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.AssemblyInfoInputs.cache
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.AssemblyInfo.cs
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.csproj.CoreCompileInputs.cache
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.RazorAssemblyInfo.cache
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.RazorAssemblyInfo.cs
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\appsettings.Development.json
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\appsettings.json
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Admission Portal.staticwebassets.runtime.json
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Admission Portal.staticwebassets.endpoints.json
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\QuestPDF.Fonts.Lato.br
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Admission Portal.exe
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Admission Portal.deps.json
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Admission Portal.runtimeconfig.json
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Admission Portal.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Admission Portal.pdb
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\QuestPDF.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\linux-arm64\native\libQuestPdfSkia.so
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\linux-arm64\native\libqpdf.so
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\linux-musl-x64\native\libQuestPdfSkia.so
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\linux-musl-x64\native\libqpdf.so
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\linux-x64\native\libQuestPdfSkia.so
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\linux-x64\native\libqpdf.so
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\osx-arm64\native\libQuestPdfSkia.dylib
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\osx-arm64\native\libqpdf.dylib
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\osx-x64\native\libQuestPdfSkia.dylib
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\osx-x64\native\libqpdf.dylib
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\win-arm64\native\QuestPdfSkia.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\win-arm64\native\qpdf.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\win-x64\native\QuestPdfSkia.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\win-x64\native\qpdf.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\win-x86\native\QuestPdfSkia.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\runtimes\win-x86\native\qpdf.dll
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\rjimswa.dswa.cache.json
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\scopedcss\bundle\Admission Portal.styles.css
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\scopedcss\projectbundle\Admission Portal.bundle.scp.css
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\r5dizaemr7-{0}-mlv21k5csn-mlv21k5csn.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\ai1pxx9glz-{0}-87fc7y1x7t-87fc7y1x7t.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\zhgziiz80l-{0}-muycvpuwrr-muycvpuwrr.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\c1iw9zpshj-{0}-2z0ns9nrw6-2z0ns9nrw6.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\vxzdyrm1iq-{0}-ttgo8qnofa-ttgo8qnofa.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\0fj5gxpjro-{0}-o1o13a6vjx-o1o13a6vjx.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\1ntxbmdsap-{0}-0i3buxo5is-0i3buxo5is.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\em119tk7n4-{0}-x0q3zqp4vz-x0q3zqp4vz.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\vhwty79up6-{0}-ag7o75518u-ag7o75518u.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\xqjrvcngk5-{0}-lzl9nlhx6b-lzl9nlhx6b.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\a9iefhgt3v-{0}-mrlpezrjn3-mrlpezrjn3.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\04k409t3ss-{0}-83jwlth58m-83jwlth58m.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\gtgk9czj3c-{0}-356vix0kms-356vix0kms.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\hyg1aotfah-{0}-4v8eqarkd7-4v8eqarkd7.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\c49pjboyxk-{0}-47otxtyo56-47otxtyo56.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\pm2sktu9bn-{0}-0j3bgjxly4-0j3bgjxly4.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\zm7dbuegff-{0}-63fj8s7r0e-63fj8s7r0e.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\32rscxo2sz-{0}-h1s4sie4z3-h1s4sie4z3.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\wqoapps53e-{0}-notf2xhcfb-notf2xhcfb.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\n8zsmdq1k1-{0}-y7v9cxd14o-y7v9cxd14o.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\eq27phy4h6-{0}-jj8uyg4cgr-jj8uyg4cgr.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\x5jegwvrd0-{0}-kbrnm935zg-kbrnm935zg.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\geyud494e3-{0}-vr1egmr9el-vr1egmr9el.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\5jmdpry0sl-{0}-iovd86k7lj-iovd86k7lj.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\uggt5nv1h9-{0}-493y06b0oq-493y06b0oq.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\ajfd6ax9kg-{0}-6pdc2jztkx-6pdc2jztkx.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\blslob1ulb-{0}-6cfz1n2cew-6cfz1n2cew.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\wa4r0cj24p-{0}-ft3s53vfgj-ft3s53vfgj.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\9h1l4w3hhd-{0}-pk9g2wxc8p-pk9g2wxc8p.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\l18wtelj15-{0}-hrwsygsryq-hrwsygsryq.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\2yfzeyg2ee-{0}-37tfw0ft22-37tfw0ft22.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\wlam15maw5-{0}-v0zj4ognzu-v0zj4ognzu.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\z23mhzr6f4-{0}-46ein0sx1k-46ein0sx1k.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\1632d4wwa1-{0}-pj5nd1wqec-pj5nd1wqec.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\jg9b57ucmh-{0}-s35ty4nyc5-s35ty4nyc5.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\da7e7ljn1l-{0}-nvvlpmu67g-nvvlpmu67g.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\ijcip92sm7-{0}-06098lyss8-06098lyss8.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\qo702mi0fq-{0}-j5mq2jizvt-j5mq2jizvt.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\ho67bnpdky-{0}-tdbxkamptv-tdbxkamptv.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\qdnsh55wdo-{0}-c2oey78nd0-c2oey78nd0.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\qdgsxveyer-{0}-lcd1t2u6c8-lcd1t2u6c8.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\hfm8rb2fn4-{0}-r4e9w2rdcm-r4e9w2rdcm.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\gyi67xgeok-{0}-khv3u5hwcm-khv3u5hwcm.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\4tc4qa0b95-{0}-jd9uben2k1-jd9uben2k1.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\ic3utte3e2-{0}-dxx9fxp4il-dxx9fxp4il.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\ejt0gdbcnx-{0}-ee0r1s7dh0-ee0r1s7dh0.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\nbq6zp841w-{0}-rzd6atqjts-rzd6atqjts.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\ythv0uj9wi-{0}-fsbi9cje9m-fsbi9cje9m.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\70jaixv7xy-{0}-b7pk76d08c-b7pk76d08c.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\yn8475dpia-{0}-fvhpjtyr6v-fvhpjtyr6v.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\eva9nob3ho-{0}-ub07r2b239-ub07r2b239.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\sbg9n6s71g-{0}-cosvhxvwiu-cosvhxvwiu.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\a6i4kwcr5q-{0}-k8d9w2qqmf-k8d9w2qqmf.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\ppqoif3qgm-{0}-ausgxo2sd3-ausgxo2sd3.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\dfolc0q59e-{0}-d7shbmvgxk-d7shbmvgxk.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\4ql5xoxzjc-{0}-aexeepp0ev-aexeepp0ev.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\k3i9txudao-{0}-erw9l3u2r3-erw9l3u2r3.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\xqvr8bezcy-{0}-c2jlpeoesf-c2jlpeoesf.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\2fk00uacng-{0}-bqjiyaj88i-bqjiyaj88i.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\i84st0w2zz-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\0h1n76fhb4-{0}-61n19gt1b8-61n19gt1b8.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\kzgiblsypf-{0}-t8zebigk07-t8zebigk07.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\p1nktqxi71-{0}-t8zebigk07-t8zebigk07.gz
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\staticwebassets.build.json
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\staticwebassets.build.json.cache
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\staticwebassets.development.json
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\staticwebassets.build.endpoints.json
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\swae.build.ex.cache
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admissio.B88776AD.Up2Date
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.dll
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\refint\Admission Portal.dll
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.pdb
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\Admission Portal.genruntimeconfig.cache
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\ref\Admission Portal.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Npgsql.dll
+C:\Users\Jay\source\repos\Admission Portal\bin\Debug\net10.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\compressed\634brcnqib-{0}-l2x1q3yhl3-l2x1q3yhl3.gz
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\appsettings.Development.json
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\appsettings.json
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\Admission Portal.staticwebassets.runtime.json
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\Admission Portal.staticwebassets.endpoints.json
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\QuestPDF.Fonts.Lato.br
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\Admission Portal.exe
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\Admission Portal.deps.json
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\Admission Portal.runtimeconfig.json
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\Admission Portal.dll
+C:\Users\Jay\.gemini\antigravity\brain\085ede8a-2fb6-4929-98f2-bf92375b6bae\scratch\build_check\Admission Portal.pdb
+C:\Users\Jay\source\repos\Admission Portal\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

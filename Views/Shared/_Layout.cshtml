@@ -1,0 +1,238 @@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var session = HttpContextAccessor.HttpContext?.Session;
+    var userId = session?.GetInt32("UserId");
+    var userName = session?.GetString("UserName");
+    var userRole = session?.GetString("UserRole");
+
+    var isPrincipalArea = (ViewData["HideNavbar"] as bool?) == true 
+                          || userRole == "Principal" 
+                          || string.Equals(ViewContext.RouteData.Values["controller"]?.ToString(), "Principal", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Lokmanya College Admission Portal</title>
+    <link rel="icon" type="image/png" href="~/images/lokmanya_logo.png" />
+    
+    <!-- Google Fonts & Bootstrap Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="@(isPrincipalArea ? "bg-light admin-dashboard-body" : "")">
+    @if (!isPrincipalArea)
+    {
+        <!-- Top Announcement Bar (Public Only) -->
+        <div class="announcement-bar py-2 px-3">
+            <div class="container d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <span>
+                        <span class="announcement-badge me-1"><i class="bi bi-mortarboard-fill me-1"></i> 2026-27</span>
+                        <span>Admissions Open for New Academic Session</span>
+                    </span>
+                    <span class="text-white-50 d-none d-md-inline">|</span>
+                    <span class="d-none d-md-inline text-white-50"><i class="bi bi-telephone-fill text-accent me-1"></i> Toll Free: +1 (800) 244-8900</span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-20 px-2.5 py-1">
+                        <i class="bi bi-shield-fill-check me-1"></i> Estd. 1997
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation Bar (Public & Student Side Only) -->
+        <header class="app-navbar">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-light py-2">
+                    <a class="brand-logo" asp-controller="Home" asp-action="Index">
+                        <img src="~/images/lokmanya_logo.png" alt="Lokmanya College Logo" style="height: 50px; width: auto; object-fit: contain;" />
+                        <div>
+                            <span class="brand-title">Lokmanya College</span>
+                            <small class="brand-subtitle">Online Admissions Portal</small>
+                        </div>
+                    </a>
+
+                    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarMain">
+                        <ul class="navbar-nav me-auto ms-lg-4 mb-2 mb-lg-0 gap-1">
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="Index"><i class="bi bi-house-door me-1"></i> Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Home" asp-action="About"><i class="bi bi-info-circle me-1"></i> About</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Student" asp-action="Apply"><i class="bi bi-pencil-square me-1"></i> Apply Admission</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Student" asp-action="Track"><i class="bi bi-geo-alt-fill me-1"></i> Track Status</a>
+                            </li>
+                        </ul>
+
+                        <div class="d-flex align-items-center gap-2">
+                            @if (userId.HasValue)
+                            {
+                                <div class="dropdown">
+                                    <button class="btn btn-outline-custom dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+                                        <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; font-size: 0.8rem; font-weight: bold;">
+                                            @userName?.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <span class="fw-semibold">@userName</span>
+                                        <span class="badge bg-success ms-1" style="font-size: 0.7rem;">@userRole</span>
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                                        <li><a class="dropdown-item py-2" asp-controller="Student" asp-action="Dashboard"><i class="bi bi-grid-1x2-fill me-2 text-primary"></i>Student Dashboard</a></li>
+                                        <li><a class="dropdown-item py-2" asp-controller="Student" asp-action="Track"><i class="bi bi-search me-2 text-info"></i>Track Application</a></li>
+                                        <li><a class="dropdown-item py-2" asp-controller="Student" asp-action="Apply"><i class="bi bi-file-earmark-plus me-2 text-success"></i>New Application</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item py-2 text-danger" asp-controller="Account" asp-action="Logout"><i class="bi bi-box-arrow-right me-2"></i>Sign Out</a></li>
+                                    </ul>
+                                </div>
+                            }
+                            else
+                            {
+                                <a class="btn btn-outline-custom" asp-controller="Account" asp-action="Login">
+                                    <i class="bi bi-box-arrow-in-right"></i> Sign In
+                                </a>
+                                <a class="btn btn-primary-custom" asp-controller="Account" asp-action="Register">
+                                    <i class="bi bi-person-plus-fill"></i> Registration
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+    }
+    else
+    {
+        <!-- Clean, Dedicated Principal Header (No Public Nav Links) -->
+        <header class="bg-dark text-white border-bottom border-secondary border-opacity-25 py-2 px-3">
+            <div class="container-fluid px-lg-5 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-3">
+                    <img src="~/images/lokmanya_logo.png" alt="Lokmanya College" style="height: 42px; width: auto; object-fit: contain;" />
+                    <div>
+                        <span class="fw-bold text-white fs-6 d-block" style="line-height: 1.1;">Lokmanya College</span>
+                        <small class="text-white-50" style="font-size: 0.75rem; letter-spacing: 0.5px;">OFFICE OF THE PRINCIPAL &bull; ADMISSION CONTROL CONSOLE</small>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-danger bg-opacity-25 text-danger border border-danger border-opacity-25 px-2.5 py-1.5 fw-semibold d-none d-sm-inline">
+                        <i class="bi bi-shield-lock-fill me-1"></i> Principal Authorized
+                    </span>
+                    <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-light btn-sm px-3">
+                        <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+                    </a>
+                </div>
+            </div>
+        </header>
+    }
+
+    <!-- Global Toast / Alerts -->
+    <div class="@(isPrincipalArea ? "container-fluid px-lg-5" : "container") mt-3">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 shadow-sm border-0" role="alert">
+                <i class="bi bi-check-circle-fill fs-5 text-success"></i>
+                <div class="flex-grow-1">@TempData["SuccessMessage"]</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 shadow-sm border-0" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-5 text-danger"></i>
+                <div class="flex-grow-1">@TempData["ErrorMessage"]</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["InfoMessage"] != null)
+        {
+            <div class="alert alert-info alert-dismissible fade show d-flex align-items-center gap-2 shadow-sm border-0" role="alert">
+                <i class="bi bi-info-circle-fill fs-5 text-info"></i>
+                <div class="flex-grow-1">@TempData["InfoMessage"]</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+    </div>
+
+    <!-- Main Content Body -->
+    <main role="main" class="flex-grow-1 pb-5">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    @if (!isPrincipalArea)
+    {
+        <footer>
+            <div class="container">
+                <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                    <div class="col-lg-5">
+                        <div class="d-flex align-items-center gap-3 text-white mb-3">
+                            <img src="~/images/lokmanya_logo.png" alt="Lokmanya College Logo" style="height: 48px; width: auto; object-fit: contain;" />
+                            <div>
+                                <h5 class="mb-0 text-white fw-bold">Lokmanya College</h5>
+                                <small class="text-white-50">Excellence in Higher Education Since 1997</small>
+                            </div>
+                        </div>
+                        <p class="text-secondary small pe-lg-4">
+                            Lokmanya College is an autonomous premier institution committed to academic excellence, innovative research, and holistic education across Science, Technology, Commerce, and Management.
+                        </p>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <h6 class="text-white mb-3">Admissions</h6>
+                        <ul class="list-unstyled small">
+                            <li class="mb-2"><a asp-controller="Student" asp-action="Apply">Apply Online 2026</a></li>
+                            <li class="mb-2"><a asp-controller="Student" asp-action="Track">Track Application Status</a></li>
+                            <li class="mb-2"><a href="/#courses">Degree Programs & Eligibility</a></li>
+                            <li class="mb-2"><a asp-controller="Account" asp-action="Login">Student Portal Sign In</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-lg-4">
+                        <h6 class="text-white mb-3">Admissions Office & Helpline</h6>
+                        <p class="small text-secondary mb-1"><i class="bi bi-geo-alt me-1 text-primary"></i> Lokmanya College Campus, Shivaji Nagar</p>
+                        <p class="small text-secondary mb-1"><i class="bi bi-envelope me-1 text-primary"></i> admissions@lokmanyacollege.edu</p>
+                        <p class="small text-secondary mb-1"><i class="bi bi-telephone me-1 text-primary"></i> +1 (800) 244-8900 (Toll Free Helpline)</p>
+                    </div>
+                </div>
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 small text-secondary">
+                    <p class="mb-0">&copy; 2026 Lokmanya College. All rights reserved.</p>
+                    <div class="d-flex gap-3 mt-2 mt-md-0">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Admission</a>
+                        <a href="#">Code of Conduct</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    }
+    else
+    {
+        <footer class="bg-dark text-secondary py-3 border-top border-secondary border-opacity-25 small">
+            <div class="container-fluid px-lg-5 d-flex justify-content-between align-items-center">
+                <div>&copy; 2026 Lokmanya College &bull; Confidential Principal Administrative Console</div>
+                <div>Session Active</div>
+            </div>
+        </footer>
+    }
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

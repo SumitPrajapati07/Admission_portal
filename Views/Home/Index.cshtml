@@ -1,0 +1,297 @@
+@{
+    ViewData["Title"] = "Online Admission Portal 2026-27 - Lokmanya College";
+    var latestApp = ViewBag.LatestApp as Admission_Portal.Models.AdmissionApplication;
+}
+
+<!-- HERO SECTION -->
+<section class="hero-gradient">
+    <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="d-inline-flex align-items-center gap-2 bg-white bg-opacity-10 border border-white border-opacity-15 px-3 py-1 rounded-pill mb-3">
+                    <span class="badge bg-accent text-white fw-bold">ADMISSIONS OPEN</span>
+                    <span class="small text-white-50">Academic Year 2026 - 2027</span>
+                </div>
+                
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <img src="~/images/lokmanya_logo.png" alt="Lokmanya College Shield" class="shadow-sm p-1 bg-white rounded-3" style="height: 68px; width: auto; object-fit: contain;" />
+                    <div>
+                        <span class="badge bg-white bg-opacity-10 text-white border border-white border-opacity-20">Estd. 1997</span>
+                        <h4 class="text-white fw-bold mb-0">Lokmanya College</h4>
+                    </div>
+                </div>
+
+                <h1 class="display-4 fw-extrabold text-white mb-3" style="line-height: 1.15;">
+                    Shape Your Future at <span style="color: #FF8A65; font-weight: 800;">Lokmanya College</span>
+                </h1>
+                <p class="lead text-white text-opacity-80 mb-4" style="font-size: 1.12rem;">
+                    Fast-track your academic and professional goals with our top-ranked engineering, computing, management, and commerce degree programs. Apply online, track your admission evaluation in real-time, and download your Principal-authorized admission offer letter in PDF.
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Student" asp-action="Apply" class="btn btn-warning fw-bold py-3 px-4 text-dark shadow fs-6">
+                        <i class="bi bi-pencil-square me-2"></i> Apply for Admission 2026
+                    </a>
+                    <a asp-controller="Student" asp-action="Track" class="btn btn-outline-light py-3 px-4 fs-6">
+                        <i class="bi bi-geo-alt-fill me-2"></i> Track Your Application
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Quick Status / Admission Card -->
+            <div class="col-lg-5">
+                <div class="card card-glass p-4 border shadow-sm text-dark">
+                    @if (latestApp != null)
+                    {
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="badge bg-primary bg-opacity-10 text-primary">Your Active Application</span>
+                            <span class="badge bg-success">@latestApp.Status</span>
+                        </div>
+                        <h5 class="fw-bold mb-1">@latestApp.CourseName</h5>
+                        <p class="text-muted small mb-3">Application No: <strong class="font-monospace text-primary">@latestApp.ApplicationNumber</strong></p>
+
+                        @if (latestApp.Status == ApplicationStatus.Selected)
+                        {
+                            <div class="p-3 bg-success bg-opacity-10 rounded-3 border border-success border-opacity-25 mb-3">
+                                <div class="d-flex align-items-center gap-2 text-success fw-bold mb-1">
+                                    <i class="bi bi-check-circle-fill"></i> Selected by Principal!
+                                </div>
+                                <p class="small text-muted mb-0">Your admission offer letter is ready for instant download in PDF format.</p>
+                            </div>
+                            <a asp-controller="Student" asp-action="DownloadLetter" asp-route-id="@latestApp.Id" class="btn btn-success-custom w-100 py-2 justify-content-center mb-2">
+                                <i class="bi bi-file-earmark-pdf-fill"></i> Download Offer Letter (PDF)
+                            </a>
+                        }
+                        else
+                        {
+                            <a asp-controller="Student" asp-action="Track" asp-route-id="@latestApp.Id" class="btn btn-primary-custom w-100 py-2 justify-content-center mb-2">
+                                <i class="bi bi-geo-alt-fill"></i> Track Live Status
+                            </a>
+                        }
+
+                        <a asp-controller="Student" asp-action="Dashboard" class="btn btn-outline-custom w-100 py-2 justify-content-center">
+                            <i class="bi bi-grid-1x2"></i> Go to Student Dashboard
+                        </a>
+                    }
+                    else
+                    {
+                        <div class="text-center mb-3">
+                            <img src="~/images/lokmanya_logo.png" alt="Logo" class="shadow-sm mb-2 p-1 bg-white rounded-3" style="width: 52px; height: 52px; object-fit: contain;" />
+                            <h5 class="fw-bold mb-1">Online Admission Steps</h5>
+                            <p class="text-muted small">Seamless 4-step admission journey</p>
+                        </div>
+
+                        <div class="d-flex flex-column gap-2 mb-4 small">
+                            <div class="d-flex align-items-center gap-2 p-2 rounded bg-light">
+                                <span class="badge bg-primary rounded-circle">1</span>
+                                <span>Register or log in as student</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 p-2 rounded bg-light">
+                                <span class="badge bg-primary rounded-circle">2</span>
+                                <span>Fill admission details & upload marksheets</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 p-2 rounded bg-light">
+                                <span class="badge bg-primary rounded-circle">3</span>
+                                <span>Track scrutiny & Principal evaluation</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 p-2 rounded bg-light">
+                                <span class="badge bg-success rounded-circle">4</span>
+                                <span class="fw-bold text-success">Download PDF Admission Letter</span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <a asp-controller="Account" asp-action="Register" class="btn btn-primary-custom justify-content-center py-2.5">
+                                <i class="bi bi-person-plus-fill"></i> Registration
+                            </a>
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-custom justify-content-center py-2.5">
+                                <i class="bi bi-box-arrow-in-right"></i> Already Registered? Sign In
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ADMISSION JOURNEY SECTION -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center max-w-lg mx-auto mb-5">
+            <span class="badge mb-2" style="background: var(--primary-light); color: var(--primary); font-weight: 600; padding: 6px 14px;">How It Works</span>
+            <h2 class="section-title">Seamless Digital Admission Process</h2>
+            <p class="section-subtitle">From form submission to instant PDF offer letter generation</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card-feature h-100">
+                    <div class="feature-icon-wrapper" style="background: var(--primary-light); color: var(--primary);">
+                        <i class="bi bi-person-badge"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">1. Register Profile</h5>
+                    <p class="text-muted small mb-0">Create your student account with basic contact information and secure password credentials.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card-feature h-100">
+                    <div class="feature-icon-wrapper" style="background: var(--secondary-light); color: var(--secondary);">
+                        <i class="bi bi-file-earmark-ruled"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">2. Fill Online Form</h5>
+                    <p class="text-muted small mb-0">Enter your 10th & 12th scores, select desired degree programs, and attach scanned documents.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card-feature h-100">
+                    <div class="feature-icon-wrapper" style="background: var(--accent-light); color: var(--accent);">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2">3. Track Live Status</h5>
+                    <p class="text-muted small mb-0">Monitor scrutiny stages, verification milestones, and academic committee evaluation in real-time.</p>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="card-feature h-100 border-success">
+                    <div class="feature-icon-wrapper" style="background: var(--success-light); color: var(--success);">
+                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                    </div>
+                    <h5 class="fw-bold mb-2 text-success">4. Download Offer PDF</h5>
+                    <p class="text-muted small mb-0">Once the Principal approves and selects your application, download your official verified offer letter instantly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED DEGREE PROGRAMS -->
+<section class="py-5 bg-white border-top border-bottom" id="courses">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+            <div>
+                <span class="badge mb-2" style="background: var(--primary-light); color: var(--primary); font-weight: 600; padding: 6px 14px;">Academic Programs</span>
+                <h2 class="section-title mb-1">Featured Degree Programs 2026-27</h2>
+                <p class="section-subtitle mb-0">Lokmanya College offers accredited undergraduate & postgraduate programs</p>
+            </div>
+            <div>
+                <a asp-controller="Student" asp-action="Apply" class="btn btn-primary-custom">
+                    <i class="bi bi-arrow-right-circle me-1"></i> Apply to Any Program
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-glass p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-primary">4 Years B.Tech</span>
+                        <span class="text-muted small"><i class="bi bi-mortarboard me-1"></i> UG Degree</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Computer Science & Engineering</h5>
+                    <p class="text-muted small mb-3">Specializations in AI, Cloud Computing, Full-Stack Development, and Cybersecurity.</p>
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                        <small class="text-muted">Eligibility: 12th PCM ≥ 50%</small>
+                        <a asp-controller="Student" asp-action="Apply" class="btn btn-sm btn-outline-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-glass p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge" style="background: var(--secondary); color: white;">4 Years B.Tech</span>
+                        <span class="text-muted small"><i class="bi bi-mortarboard me-1"></i> UG Degree</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">AI & Data Science</h5>
+                    <p class="text-muted small mb-3">Machine learning architectures, big data pipelines, deep learning, and generative AI systems.</p>
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                        <small class="text-muted">Eligibility: 12th PCM ≥ 50%</small>
+                        <a asp-controller="Student" asp-action="Apply" class="btn btn-sm btn-outline-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-glass p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge" style="background: var(--primary); color: white;">3 Years BCA</span>
+                        <span class="text-muted small"><i class="bi bi-mortarboard me-1"></i> UG Degree</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Bachelor of Computer Applications</h5>
+                    <p class="text-muted small mb-3">Software engineering, web technologies, database administration, and mobile app design.</p>
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                        <small class="text-muted">Eligibility: 12th Any Stream ≥ 45%</small>
+                        <a asp-controller="Student" asp-action="Apply" class="btn btn-sm btn-outline-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-glass p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-accent text-white">3 Years BBA</span>
+                        <span class="text-muted small"><i class="bi bi-mortarboard me-1"></i> UG Degree</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Business Administration</h5>
+                    <p class="text-muted small mb-3">Strategic management, digital marketing, corporate finance, and entrepreneurship.</p>
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                        <small class="text-muted">Eligibility: 12th Any Stream ≥ 45%</small>
+                        <a asp-controller="Student" asp-action="Apply" class="btn btn-sm btn-outline-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-glass p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge" style="background: #0B253C; color: white;">2 Years MBA</span>
+                        <span class="text-muted small"><i class="bi bi-mortarboard me-1"></i> PG Degree</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Master of Business Admin</h5>
+                    <p class="text-muted small mb-3">Executive leadership, corporate strategy, international business, and analytics.</p>
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                        <small class="text-muted">Eligibility: Graduation ≥ 50%</small>
+                        <a asp-controller="Student" asp-action="Apply" class="btn btn-sm btn-outline-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-glass p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge" style="background: var(--secondary); color: white;">2 Years M.Tech</span>
+                        <span class="text-muted small"><i class="bi bi-mortarboard me-1"></i> PG Degree</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Software Engineering & AI</h5>
+                    <p class="text-muted small mb-3">Advanced software architecture, cloud platforms, and distributed systems research.</p>
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top mt-auto">
+                        <small class="text-muted">Eligibility: B.Tech/MCA ≥ 55%</small>
+                        <a asp-controller="Student" asp-action="Apply" class="btn btn-sm btn-outline-primary">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="py-5 text-white text-center" style="background-color: #071E32; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+    <div class="container py-3">
+        <h2 class="fw-bold text-white mb-3">Ready to Join Lokmanya College?</h2>
+        <p class="text-white text-opacity-75 mx-auto mb-4" style="max-width: 600px;">
+            Seats are allotted strictly based on merit and committee evaluation. Apply today to secure your preferred branch and scholarship eligibility.
+        </p>
+        <div class="d-flex justify-content-center flex-wrap gap-3">
+            <a asp-controller="Student" asp-action="Apply" class="btn btn-warning fw-bold text-dark py-3 px-4 fs-6 shadow">
+                <i class="bi bi-pencil-square me-1"></i> Start Online Admission Form
+            </a>
+            <a asp-controller="Student" asp-action="Track" class="btn btn-outline-light py-3 px-4 fs-6">
+                <i class="bi bi-geo-alt-fill me-1"></i> Track Existing Application
+            </a>
+        </div>
+    </div>
+</section>

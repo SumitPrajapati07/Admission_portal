@@ -1,0 +1,216 @@
+@model Admission_Portal.Models.AdmissionApplication
+@{
+    ViewData["Title"] = $"Application Details - {Model.ApplicationNumber}";
+}
+
+<div class="container py-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Admission Application Details</h3>
+            <p class="text-muted small mb-0">Application Reference: <span class="font-monospace fw-bold text-primary">@Model.ApplicationNumber</span></p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Track" asp-route-id="@Model.Id" class="btn btn-primary-custom btn-sm">
+                <i class="bi bi-geo-alt-fill me-1"></i> Track Status
+            </a>
+            <a asp-action="DownloadSummary" asp-route-id="@Model.Id" class="btn btn-outline-custom btn-sm">
+                <i class="bi bi-printer me-1"></i> Print / Download Form (PDF)
+            </a>
+            @if (Model.Status == ApplicationStatus.Selected)
+            {
+                <a asp-action="DownloadLetter" asp-route-id="@Model.Id" class="btn btn-success-custom btn-sm">
+                    <i class="bi bi-file-earmark-pdf-fill me-1"></i> Download Offer Letter (PDF)
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="card card-glass p-4 p-md-5">
+        <!-- Status Header -->
+        <div class="p-3 rounded-3 mb-4 border d-flex justify-content-between align-items-center @(Model.Status == ApplicationStatus.Selected ? "bg-success bg-opacity-10 border-success" : "bg-light")">
+            <div>
+                <span class="text-muted small d-block">Current Admission Status:</span>
+                <strong class="fs-5 @(Model.Status == ApplicationStatus.Selected ? "text-success" : "text-primary")">
+                    @Model.Status.ToString().ToUpper()
+                </strong>
+            </div>
+            <div>
+                <span class="text-muted small d-block text-end">Submitted On:</span>
+                <strong>@Model.SubmittedAt.ToString("dd MMM yyyy, hh:mm tt")</strong>
+            </div>
+        </div>
+
+        <!-- Section 1: Candidate Personal Info -->
+        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-lines-fill me-2"></i>1. Personal Information</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="p-2 bg-light rounded">
+                    <small class="text-muted d-block">Full Name</small>
+                    <strong>@Model.FullName</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-2 bg-light rounded">
+                    <small class="text-muted d-block">Email Address</small>
+                    <strong>@Model.Email</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-2 bg-light rounded">
+                    <small class="text-muted d-block">Contact Number</small>
+                    <strong>@Model.PhoneNumber</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-2 bg-light rounded">
+                    <small class="text-muted d-block">Date of Birth</small>
+                    <strong>@Model.DateOfBirth.ToString("dd MMMM yyyy")</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-2 bg-light rounded">
+                    <small class="text-muted d-block">Gender</small>
+                    <strong>@Model.Gender</strong>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-2 bg-light rounded">
+                    <small class="text-muted d-block">Category / Blood Group</small>
+                    <strong>@Model.Category / @Model.BloodGroup</strong>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-2 bg-light rounded">
+                    <small class="text-muted d-block">Father's Name</small>
+                    <strong>@Model.FatherName</strong>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-2 bg-light rounded">
+                    <small class="text-muted d-block">Mother's Name</small>
+                    <strong>@Model.MotherName</strong>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="p-2 bg-light rounded">
+                    <small class="text-muted d-block">Residential Address</small>
+                    <strong>@Model.Address, @Model.City, @Model.State - @Model.Pincode</strong>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <!-- Section 2: Academic Scores -->
+        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-mortarboard-fill me-2"></i>2. Academic Scores</h5>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card p-3 border h-100">
+                    <h6 class="fw-bold text-secondary mb-2">10th Standard (Secondary)</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-1"><span class="text-muted">Board:</span> <strong>@Model.TenthBoard</strong></li>
+                        <li class="mb-1"><span class="text-muted">School:</span> <strong>@Model.TenthSchool</strong></li>
+                        <li class="mb-1"><span class="text-muted">Passing Year:</span> <strong>@Model.TenthYear</strong></li>
+                        <li class="mb-1"><span class="text-muted">Roll No:</span> <strong>@Model.TenthRollNo</strong></li>
+                        <li class="mb-1"><span class="text-muted">Percentage / CGPA:</span> <strong class="text-success fs-6">@Model.TenthPercentage.ToString("F2")%</strong></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-3 border h-100">
+                    <h6 class="fw-bold text-secondary mb-2">12th Standard (Senior Secondary)</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-1"><span class="text-muted">Board:</span> <strong>@Model.TwelfthBoard</strong></li>
+                        <li class="mb-1"><span class="text-muted">College:</span> <strong>@Model.TwelfthSchool</strong></li>
+                        <li class="mb-1"><span class="text-muted">Stream:</span> <strong>@Model.TwelfthStream</strong></li>
+                        <li class="mb-1"><span class="text-muted">Passing Year:</span> <strong>@Model.TwelfthYear</strong></li>
+                        <li class="mb-1"><span class="text-muted">Roll No:</span> <strong>@Model.TwelfthRollNo</strong></li>
+                        <li class="mb-1"><span class="text-muted">Percentage / CGPA:</span> <strong class="text-success fs-6">@Model.TwelfthPercentage.ToString("F2")%</strong></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <hr class="my-4" />
+
+        <!-- Section 3: Course Preference -->
+        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-book-half me-2"></i>3. Course Applied</h5>
+        <div class="p-3 bg-light rounded-3 border mb-4">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <small class="text-muted d-block">Program Level</small>
+                    <strong>@Model.ProgramType</strong>
+                </div>
+                <div class="col-md-4">
+                    <small class="text-muted d-block">Course / Degree</small>
+                    <strong class="text-primary fs-6">@Model.CourseName</strong>
+                </div>
+                <div class="col-md-4">
+                    <small class="text-muted d-block">Specialization</small>
+                    <strong>@Model.Specialization</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Uploaded Documents Preview Links -->
+        <h5 class="fw-bold text-primary mb-3"><i class="bi bi-paperclip me-2"></i>4. Attached Documents</h5>
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <div class="p-3 bg-light rounded text-center border">
+                    <i class="bi bi-file-earmark-person fs-3 text-primary d-block mb-1"></i>
+                    <small class="fw-bold d-block">Passport Photo</small>
+                    @if (!string.IsNullOrEmpty(Model.PhotoPath))
+                    {
+                        <a href="@Model.PhotoPath" target="_blank" class="btn btn-sm btn-outline-primary mt-2">View File</a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary mt-2">Uploaded</span>
+                    }
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="p-3 bg-light rounded text-center border">
+                    <i class="bi bi-file-earmark-text fs-3 text-primary d-block mb-1"></i>
+                    <small class="fw-bold d-block">10th Marksheet</small>
+                    @if (!string.IsNullOrEmpty(Model.TenthMarksheetPath))
+                    {
+                        <a href="@Model.TenthMarksheetPath" target="_blank" class="btn btn-sm btn-outline-primary mt-2">View File</a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary mt-2">Uploaded</span>
+                    }
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="p-3 bg-light rounded text-center border">
+                    <i class="bi bi-file-earmark-richtext fs-3 text-primary d-block mb-1"></i>
+                    <small class="fw-bold d-block">12th Marksheet</small>
+                    @if (!string.IsNullOrEmpty(Model.TwelfthMarksheetPath))
+                    {
+                        <a href="@Model.TwelfthMarksheetPath" target="_blank" class="btn btn-sm btn-outline-primary mt-2">View File</a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary mt-2">Uploaded</span>
+                    }
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="p-3 bg-light rounded text-center border">
+                    <i class="bi bi-person-vcard fs-3 text-primary d-block mb-1"></i>
+                    <small class="fw-bold d-block">Identity Proof</small>
+                    @if (!string.IsNullOrEmpty(Model.IdProofPath))
+                    {
+                        <a href="@Model.IdProofPath" target="_blank" class="btn btn-sm btn-outline-primary mt-2">View File</a>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary mt-2">Uploaded</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

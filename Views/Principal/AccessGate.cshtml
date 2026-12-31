@@ -1,0 +1,77 @@
+@{
+    ViewData["Title"] = "Principal Access Gate - Security Verification";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="card card-glass p-4 p-md-5 border shadow-sm">
+                <div class="text-center mb-4">
+                    <img src="~/images/lokmanya_logo.png" alt="Lokmanya College" class="mb-3" style="height: 58px; width: auto; object-fit: contain;" />
+                    <div>
+                        <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-1 mb-2">Restricted Access</span>
+                    </div>
+                    <h3 class="fw-bold mb-1">Principal Security Gate</h3>
+                    <p class="text-muted small mb-0">Enter the Principal authorization password to access the admission decisions console.</p>
+                </div>
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger d-flex align-items-center gap-2 small py-2 mb-3">
+                        <i class="bi bi-exclamation-octagon-fill text-danger fs-6"></i>
+                        <div>@ViewBag.ErrorMessage</div>
+                    </div>
+                }
+
+                <form asp-controller="Principal" asp-action="VerifyGate" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label for="principalPassword" class="form-label-custom">Principal Master Passcode</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-key-fill text-danger"></i></span>
+                            <input type="password" name="password" id="principalPassword" class="form-control form-control-custom border-start-0" placeholder="Enter password" autofocus required />
+                            <button class="btn btn-light border border-start-0 text-muted" type="button" onclick="togglePasscode()">
+                                <i class="bi bi-eye" id="toggleIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hint box for user convenience -->
+                    <div class="p-3 bg-light rounded-3 mb-4 border small">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="text-muted"><i class="bi bi-info-circle me-1 text-primary"></i> Required Password:</span>
+                            <code class="fw-bold text-danger fs-6 bg-white px-2 py-1 rounded border">principel@1234</code>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100 py-3 fw-bold d-flex align-items-center justify-content-center gap-2 shadow">
+                        <i class="bi bi-unlock-fill"></i> Unlock Principal Dashboard
+                    </button>
+                </form>
+
+                <div class="text-center mt-4 pt-3 border-top">
+                    <a asp-controller="Home" asp-action="Index" class="small text-decoration-none text-muted">
+                        <i class="bi bi-arrow-left me-1"></i> Return to University Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePasscode() {
+            const input = document.getElementById('principalPassword');
+            const icon = document.getElementById('toggleIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        }
+    </script>
+}

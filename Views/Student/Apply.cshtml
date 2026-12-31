@@ -1,0 +1,744 @@
+@model Admission_Portal.Models.ViewModels.ApplicationFormViewModel
+@{
+    ViewData["Title"] = "Online Admission Application Form 2026-27";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="card dashboard-banner p-4 mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="badge mb-2 px-3 py-1" style="background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff;">Admission Cycle 2026-2027</span>
+                <h2 class="fw-bold mb-1 text-white">Application Form for New Admission</h2>
+                <p class="text-white-50 mb-0 small">Please provide accurate personal, academic, and program details. All documents are verified by the Principal Board.</p>
+            </div>
+            <div class="text-md-end">
+                <a asp-action="Dashboard" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Container -->
+    <div class="card card-glass p-4 p-md-5">
+        <form asp-action="Apply" method="post" enctype="multipart/form-data" id="admissionForm" novalidate>
+            <!-- Client-side Validation Error Banner -->
+            <div id="validationSummaryBanner" class="alert alert-danger alert-dismissible fade show mb-4 shadow-sm d-none" role="alert">
+                <div class="d-flex align-items-center mb-2">
+                    <i class="bi bi-exclamation-triangle-fill fs-5 me-2 text-danger"></i>
+                    <strong class="fs-6" id="validationSummaryTitle">Please fill in all required fields before submitting:</strong>
+                </div>
+                <ul id="validationSummaryList" class="mb-0 ps-3 small"></ul>
+                <button type="button" class="btn-close" onclick="dismissValidationSummary()" aria-label="Close"></button>
+            </div>
+
+            <!-- Server-side Validation Error Banner -->
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger alert-dismissible fade show mb-4 shadow-sm" role="alert">
+                    <div class="d-flex align-items-center mb-2">
+                        <i class="bi bi-exclamation-triangle-fill fs-5 me-2 text-danger"></i>
+                        <strong class="fs-6">Please correct the following errors before submitting:</strong>
+                    </div>
+                    <div asp-validation-summary="All" class="text-danger mb-0 ps-3 small"></div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <!-- Navigation Tabs / Section Headers -->
+            <ul class="nav nav-pills mb-4 nav-justified bg-light p-2 rounded-3" id="formTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-bold position-relative" id="step1-tab" data-bs-toggle="pill" data-bs-target="#step1" type="button" role="tab">
+                        <i class="bi bi-person-fill me-1"></i> 1. Personal Details
+                        <span class="badge bg-danger rounded-pill ms-1 d-none tab-error-badge" id="step1-badge">0</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold position-relative" id="step2-tab" data-bs-toggle="pill" data-bs-target="#step2" type="button" role="tab">
+                        <i class="bi bi-mortarboard-fill me-1"></i> 2. Academic Scores
+                        <span class="badge bg-danger rounded-pill ms-1 d-none tab-error-badge" id="step2-badge">0</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold position-relative" id="step3-tab" data-bs-toggle="pill" data-bs-target="#step3" type="button" role="tab">
+                        <i class="bi bi-book-fill me-1"></i> 3. Course Selection
+                        <span class="badge bg-danger rounded-pill ms-1 d-none tab-error-badge" id="step3-badge">0</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold position-relative" id="step4-tab" data-bs-toggle="pill" data-bs-target="#step4" type="button" role="tab">
+                        <i class="bi bi-cloud-arrow-up-fill me-1"></i> 4. Documents & Submit
+                        <span class="badge bg-danger rounded-pill ms-1 d-none tab-error-badge" id="step4-badge">0</span>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="formTabsContent">
+                <!-- STEP 1: Personal Details -->
+                <div class="tab-pane fade show active" id="step1" role="tabpanel">
+                    <h5 class="fw-bold text-primary mb-3"><i class="bi bi-person-badge me-2"></i>Personal & Contact Details</h5>
+                    
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="FullName" class="form-label-custom">Candidate Full Name *</label>
+                            <input asp-for="FullName" id="FullName" class="form-control form-control-custom" placeholder="As per 10th certificate" data-label="Candidate Full Name" required />
+                            <span asp-validation-for="FullName" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label-custom">Email Address *</label>
+                            <input asp-for="Email" id="Email" type="email" class="form-control form-control-custom" placeholder="student@example.com" data-label="Email Address" required />
+                            <span asp-validation-for="Email" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="PhoneNumber" class="form-label-custom">Phone / Mobile Number *</label>
+                            <input asp-for="PhoneNumber" id="PhoneNumber" class="form-control form-control-custom" placeholder="+1 555-0199" data-label="Phone / Mobile Number" required />
+                            <span asp-validation-for="PhoneNumber" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="DateOfBirth" class="form-label-custom">Date of Birth *</label>
+                            <input asp-for="DateOfBirth" id="DateOfBirth" class="form-control form-control-custom" type="date" data-label="Date of Birth" required />
+                            <span asp-validation-for="DateOfBirth" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Gender" class="form-label-custom">Gender *</label>
+                            <select asp-for="Gender" id="Gender" class="form-select form-select-custom" data-label="Gender" required>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="Gender" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="Category" class="form-label-custom">Reservation Category *</label>
+                            <select asp-for="Category" id="Category" class="form-select form-select-custom" data-label="Reservation Category" required>
+                                <option value="General / Open">General / Open</option>
+                                <option value="OBC">OBC (Other Backward Class)</option>
+                                <option value="SC">SC (Scheduled Caste)</option>
+                                <option value="ST">ST (Scheduled Tribe)</option>
+                                <option value="EWS">EWS (Economically Weaker Section)</option>
+                            </select>
+                            <span asp-validation-for="Category" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="BloodGroup" class="form-label-custom">Blood Group</label>
+                            <select asp-for="BloodGroup" id="BloodGroup" class="form-select form-select-custom" data-label="Blood Group">
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="FatherName" class="form-label-custom">Father's Full Name *</label>
+                            <input asp-for="FatherName" id="FatherName" class="form-control form-control-custom" placeholder="Father's name" data-label="Father's Full Name" required />
+                            <span asp-validation-for="FatherName" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="MotherName" class="form-label-custom">Mother's Full Name *</label>
+                            <input asp-for="MotherName" id="MotherName" class="form-control form-control-custom" placeholder="Mother's name" data-label="Mother's Full Name" required />
+                            <span asp-validation-for="MotherName" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Address" class="form-label-custom">Permanent Residential Address *</label>
+                            <input asp-for="Address" id="Address" class="form-control form-control-custom" placeholder="House/Street, Landmark" data-label="Permanent Residential Address" required />
+                            <span asp-validation-for="Address" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label asp-for="City" class="form-label-custom">City / District *</label>
+                            <input asp-for="City" id="City" class="form-control form-control-custom" placeholder="City" data-label="City / District" required />
+                            <span asp-validation-for="City" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="State" class="form-label-custom">State / Province *</label>
+                            <input asp-for="State" id="State" class="form-control form-control-custom" placeholder="State" data-label="State / Province" required />
+                            <span asp-validation-for="State" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Pincode" class="form-label-custom">Pincode / Postal Code *</label>
+                            <input asp-for="Pincode" id="Pincode" class="form-control form-control-custom" placeholder="e.g. 560100" data-label="Pincode / Postal Code" required />
+                            <span asp-validation-for="Pincode" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end">
+                        <button type="button" class="btn btn-primary-custom" onclick="goToNextStep('step1', 'step2-tab')">
+                            Next: Academic Scores <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Academic Scores -->
+                <div class="tab-pane fade" id="step2" role="tabpanel">
+                    <h5 class="fw-bold text-primary mb-3"><i class="bi bi-award me-2"></i>10th Standard (Secondary) Details</h5>
+                    
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="TenthBoard" class="form-label-custom">Board Name *</label>
+                            <select asp-for="TenthBoard" id="TenthBoard" class="form-select form-select-custom" data-label="10th Board Name" required>
+                                <option value="CBSE">Central Board of Secondary Education (CBSE)</option>
+                                <option value="ICSE">Council for the Indian School Certificate (ICSE)</option>
+                                <option value="State Board">Gujarat Secondary Education Board(GSEB)</option>
+                                <option value="International Baccalaureate (IB)">International Baccalaureate (IB)</option>
+                                <option value="Cambridge (IGCSE)">Cambridge (IGCSE)</option>
+                            </select>
+                            <span asp-validation-for="TenthBoard" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="TenthSchool" class="form-label-custom">School / Institute Name *</label>
+                            <input asp-for="TenthSchool" id="TenthSchool" class="form-control form-control-custom" placeholder="High School Name" data-label="10th School / Institute Name" required />
+                            <span asp-validation-for="TenthSchool" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="TenthYear" class="form-label-custom">Passing Year *</label>
+                            <input asp-for="TenthYear" id="TenthYear" class="form-control form-control-custom" type="number" min="2015" max="2026" data-label="10th Passing Year" required />
+                            <span asp-validation-for="TenthYear" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="TenthRollNo" class="form-label-custom">10th Roll Number / Registration No *</label>
+                            <input asp-for="TenthRollNo" id="TenthRollNo" class="form-control form-control-custom" placeholder="e.g. 24890123" data-label="10th Roll Number / Registration No" required />
+                            <span asp-validation-for="TenthRollNo" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="TenthPercentage" class="form-label-custom">10th Percentage(out of 100) *</label>
+                            <div class="input-group">
+                                <input asp-for="TenthPercentage" id="TenthPercentage" class="form-control form-control-custom" type="number" step="0.01" min="35" max="100" placeholder="e.g. 88.50" data-label="10th Percentage" required />
+                                <span class="input-group-text bg-light">%</span>
+                            </div>
+                            <span asp-validation-for="TenthPercentage" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <h5 class="fw-bold text-primary mb-3"><i class="bi bi-mortarboard me-2"></i>12th Standard (Higher Secondary / Diploma) Details</h5>
+                    
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="TwelfthBoard" class="form-label-custom">12th Board / Council *</label>
+                            <select asp-for="TwelfthBoard" id="TwelfthBoard" class="form-select form-select-custom" data-label="12th Board / Council" required>
+                                <option value="CBSE">Central Board (CBSE)</option>
+                                <option value="ISC">Council for ISC (Class 12)</option>
+                                <option value="State Board">Gujarat Higher Secondary Education Board(GHSEB)</option>
+                                <option value="Diploma Board">State Technical Board (Polytechnic)</option>
+                                <option value="IB/A-Levels">International Baccalaureate (IB)</option>
+                            </select>
+                            <span asp-validation-for="TwelfthBoard" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="TwelfthSchool" class="form-label-custom">Junior College / School Name *</label>
+                            <input asp-for="TwelfthSchool" id="TwelfthSchool" class="form-control form-control-custom" placeholder="Junior College Name" data-label="12th School / Junior College Name" required />
+                            <span asp-validation-for="TwelfthSchool" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="TwelfthYear" class="form-label-custom">Passing Year *</label>
+                            <input asp-for="TwelfthYear" id="TwelfthYear" class="form-control form-control-custom" type="number" min="2018" max="2026" data-label="12th Passing Year" required />
+                            <span asp-validation-for="TwelfthYear" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label asp-for="TwelfthStream" class="form-label-custom">Stream / Discipline *</label>
+                            <select asp-for="TwelfthStream" id="TwelfthStream" class="form-select form-select-custom" data-label="12th Stream / Discipline" required>
+                                <option value="Science (PCM)">Science (Physics, Chem, Math)</option>
+                                <option value="Science (PCB)">Science (Physics, Chem, Bio)</option>
+                                <option value="Science (PCMB)">Science (PCMB)</option>
+                                <option value="Commerce with Math">Commerce with Mathematics</option>
+                                <option value="Commerce">Commerce</option>
+                                <option value="Arts / Humanities">Arts / Humanities</option>
+                                <option value="Polytechnic Diploma">Polytechnic / Diploma Engg</option>
+                            </select>
+                            <span asp-validation-for="TwelfthStream" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="TwelfthRollNo" class="form-label-custom">12th Roll / Hall Ticket No *</label>
+                            <input asp-for="TwelfthRollNo" id="TwelfthRollNo" class="form-control form-control-custom" placeholder="e.g. 12904832" data-label="12th Roll / Hall Ticket No" required />
+                            <span asp-validation-for="TwelfthRollNo" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="TwelfthPercentage" class="form-label-custom">12th Percentage/ CGPA *</label>
+                            <div class="input-group">
+                                <input asp-for="TwelfthPercentage" id="TwelfthPercentage" class="form-control form-control-custom" type="number" step="0.01" min="35" max="100" placeholder="e.g. 92.40" data-label="12th Percentage" required />
+                                <span class="input-group-text bg-light">%</span>
+                            </div>
+                            <span asp-validation-for="TwelfthPercentage" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-custom" onclick="switchTab('step1-tab')">
+                            <i class="bi bi-arrow-left me-1"></i> Previous
+                        </button>
+                        <button type="button" class="btn btn-primary-custom" onclick="goToNextStep('step2', 'step3-tab')">
+                            Next: Course Selection <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Course Selection -->
+                <div class="tab-pane fade" id="step3" role="tabpanel">
+                    <h5 class="fw-bold text-primary mb-3"><i class="bi bi-mortarboard-fill me-2"></i>Select Degree Program & Specialization</h5>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-4">
+                            <label asp-for="ProgramType" class="form-label-custom">Program Level *</label>
+                            <select asp-for="ProgramType" class="form-select form-select-custom" id="programTypeSelect" data-label="Program Level" onchange="updateCourses()" required>
+                                <option value="Undergraduate (UG)">Undergraduate (UG - 4/3 Years)</option>
+                                <option value="Postgraduate (PG)">Postgraduate (PG - 2 Years)</option>
+                                <option value="Integrated Program">Integrated Dual Degree (5 Years)</option>
+                            </select>
+                            <span asp-validation-for="ProgramType" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="CourseName" class="form-label-custom">Course / Degree *</label>
+                            <select asp-for="CourseName" class="form-select form-select-custom" id="courseSelect" data-label="Course / Degree Program" required>
+                                <option value="B.Tech in Computer Science & Engineering">B.Tech - Computer Science & Engineering</option>
+                                <option value="B.Tech in Artificial Intelligence & Data Science">B.Tech - Artificial Intelligence & Data Science</option>
+                                <option value="B.Tech in Information Technology">B.Tech - Information Technology</option>
+                                <option value="B.Tech in Electronics & Communication">B.Tech - Electronics & Communication</option>
+                                <option value="Bachelor of Computer Applications (BCA)">Bachelor of Computer Applications (BCA)</option>
+                                <option value="Bachelor of Business Administration (BBA)">Bachelor of Business Administration (BBA)</option>
+                                <option value="B.Com (Honours in FinTech)">B.Com (Honours in FinTech)</option>
+                                <option value="Master of Business Administration (MBA)">Master of Business Administration (MBA)</option>
+                                <option value="M.Tech in Software Engineering">M.Tech in Software Engineering</option>
+                            </select>
+                            <span asp-validation-for="CourseName" class="field-error-message text-danger small fw-semibold"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Specialization" class="form-label-custom">Preferred Specialization</label>
+                            <input asp-for="Specialization" id="Specialization" class="form-control form-control-custom" placeholder="e.g. AI & ML / Cloud Computing / Finance" data-label="Preferred Specialization" />
+                        </div>
+                    </div>
+
+                    <!-- Program Perks Info Box -->
+                    <div class="p-4 bg-light rounded-3 border mb-4">
+                        <h6 class="fw-bold mb-2"><i class="bi bi-stars text-accent me-2"></i>Program Highlights at Lokmanya College:</h6>
+                        <div class="row g-3 small text-muted">
+                            <div class="col-md-4">
+                                <div><i class="bi bi-check-circle-fill text-success me-1"></i> 100% Placement Assistance with top tech firms</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div><i class="bi bi-check-circle-fill text-success me-1"></i> Industry-aligned curriculum with global certs</div>
+                            </div>
+                            <div class="col-md-4">
+                                <div><i class="bi bi-check-circle-fill text-success me-1"></i> Merit-based scholarship grants for >85% marks</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-custom" onclick="switchTab('step2-tab')">
+                            <i class="bi bi-arrow-left me-1"></i> Previous
+                        </button>
+                        <button type="button" class="btn btn-primary-custom" onclick="goToNextStep('step3', 'step4-tab')">
+                            Next: Document Uploads <i class="bi bi-arrow-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Documents & Submission -->
+                <div class="tab-pane fade" id="step4" role="tabpanel">
+                    <h5 class="fw-bold text-primary mb-3"><i class="bi bi-cloud-arrow-up me-2"></i>Document Attachments</h5>
+                    <p class="text-muted small mb-4">Upload scanned copies of documents for verification. Supported formats: JPG, PNG, PDF (Max 5MB each).</p>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="upload-dropzone">
+                                <i class="bi bi-image text-primary fs-2 mb-2 d-block"></i>
+                                <label asp-for="PhotoFile" class="form-label-custom mb-1">Student Passport Photograph</label>
+                                <input asp-for="PhotoFile" id="PhotoFile" type="file" class="form-control form-control-sm mt-2" accept="image/*" data-label="Student Passport Photograph" />
+                                <small class="text-muted d-block mt-1">Clear front-facing passport style photo</small>
+                                <span asp-validation-for="PhotoFile" class="field-error-message text-danger small fw-semibold"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="upload-dropzone">
+                                <i class="bi bi-file-earmark-text text-primary fs-2 mb-2 d-block"></i>
+                                <label asp-for="TenthMarksheetFile" class="form-label-custom mb-1">10th Standard Marksheet</label>
+                                <input asp-for="TenthMarksheetFile" id="TenthMarksheetFile" type="file" class="form-control form-control-sm mt-2" accept=".pdf,image/*" data-label="10th Marksheet" />
+                                <small class="text-muted d-block mt-1">Scanned 10th marksheet or passing cert</small>
+                                <span asp-validation-for="TenthMarksheetFile" class="field-error-message text-danger small fw-semibold"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="upload-dropzone">
+                                <i class="bi bi-file-earmark-richtext text-primary fs-2 mb-2 d-block"></i>
+                                <label asp-for="TwelfthMarksheetFile" class="form-label-custom mb-1">12th Marksheet / Grade Sheet</label>
+                                <input asp-for="TwelfthMarksheetFile" id="TwelfthMarksheetFile" type="file" class="form-control form-control-sm mt-2" accept=".pdf,image/*" data-label="12th Marksheet" />
+                                <small class="text-muted d-block mt-1">Scanned 12th board marksheet</small>
+                                <span asp-validation-for="TwelfthMarksheetFile" class="field-error-message text-danger small fw-semibold"></span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="upload-dropzone">
+                                <i class="bi bi-person-vcard text-primary fs-2 mb-2 d-block"></i>
+                                <label asp-for="IdProofFile" class="form-label-custom mb-1">Government ID / Aadhaar / Passport</label>
+                                <input asp-for="IdProofFile" id="IdProofFile" type="file" class="form-control form-control-sm mt-2" accept=".pdf,image/*" data-label="Identity Proof" />
+                                <small class="text-muted d-block mt-1">Valid photo ID for identity verification</small>
+                                <span asp-validation-for="IdProofFile" class="field-error-message text-danger small fw-semibold"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Declaration -->
+                    <div class="p-3 bg-light rounded-3 border mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="declarationCheck" data-label="Candidate Declaration" required>
+                            <label class="form-check-label small" for="declarationCheck">
+                                <strong>Declaration by Candidate:</strong> I hereby declare that all details provided in this admission form are true, accurate, and complete to the best of my knowledge. I understand that any false information will result in immediate disqualification of admission.
+                            </label>
+                        </div>
+                        <span id="declarationError" class="field-error-message text-danger small fw-semibold d-none">You must agree to the candidate declaration before submitting.</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <button type="button" class="btn btn-outline-custom" onclick="switchTab('step3-tab')">
+                            <i class="bi bi-arrow-left me-1"></i> Previous
+                        </button>
+                        <button type="submit" class="btn btn-success-custom py-2 px-4 fs-6" id="btnSubmitAdmission">
+                            <i class="bi bi-send-check-fill me-1"></i> Submit Admission Application
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function switchTab(tabId) {
+            const triggerEl = document.getElementById(tabId);
+            if (triggerEl) {
+                const tab = new bootstrap.Tab(triggerEl);
+                tab.show();
+                window.scrollTo({ top: 120, behavior: 'smooth' });
+            }
+        }
+
+        function dismissValidationSummary() {
+            const banner = document.getElementById('validationSummaryBanner');
+            if (banner) banner.classList.add('d-none');
+        }
+
+        function focusField(tabId, fieldId) {
+            switchTab(tabId);
+            setTimeout(() => {
+                const el = document.getElementById(fieldId);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.focus();
+                }
+            }, 300);
+        }
+
+        // Validate individual input/select/checkbox
+        function validateField(input) {
+            const label = input.getAttribute('data-label') || input.name || 'This field';
+            const span = input.closest('.tab-pane')?.querySelector(`span[asp-validation-for="${input.name}"]`)
+                      || document.querySelector(`span[asp-validation-for="${input.name}"]`);
+
+            let isValid = true;
+            let errorMessage = '';
+
+            // Checkbox validation
+            if (input.type === 'checkbox') {
+                if (input.hasAttribute('required') && !input.checked) {
+                    isValid = false;
+                    errorMessage = 'You must accept the candidate declaration before submitting.';
+                }
+                const declError = document.getElementById('declarationError');
+                if (declError) {
+                    if (!isValid) {
+                        declError.textContent = errorMessage;
+                        declError.classList.remove('d-none');
+                        input.classList.add('is-invalid');
+                    } else {
+                        declError.classList.add('d-none');
+                        input.classList.remove('is-invalid');
+                    }
+                }
+                return { isValid, errorMessage, label, element: input };
+            }
+
+            const value = input.value ? input.value.trim() : '';
+
+            // Required field check
+            if (input.hasAttribute('required') && value === '') {
+                isValid = false;
+                errorMessage = `${label} is required.`;
+            } else if (value !== '') {
+                // Email format check
+                if (input.type === 'email') {
+                    const at = String.fromCharCode(64);
+                    const hasAt = value.includes(at) && value.indexOf(at) > 0;
+                    const hasDotAfterAt = hasAt && value.lastIndexOf('.') > value.indexOf(at) + 1 && value.lastIndexOf('.') < value.length - 1;
+                    if (!hasAt || !hasDotAfterAt) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid email address.';
+                    }
+                }
+                // Phone number check
+                else if (input.id === 'PhoneNumber') {
+                    const digitsOnly = value.replace(/\D/g, '');
+                    if (digitsOnly.length < 8) {
+                        isValid = false;
+                        errorMessage = 'Please enter a valid phone number (at least 8-10 digits).';
+                    }
+                }
+                // Number range check (Percentage, passing years)
+                else if (input.type === 'number') {
+                    const num = parseFloat(value);
+                    const min = input.getAttribute('min') !== null ? parseFloat(input.getAttribute('min')) : null;
+                    const max = input.getAttribute('max') !== null ? parseFloat(input.getAttribute('max')) : null;
+
+                    if (isNaN(num)) {
+                        isValid = false;
+                        errorMessage = `${label} must be a valid number.`;
+                    } else if (min !== null && num < min) {
+                        isValid = false;
+                        errorMessage = `${label} must be at least ${min}.`;
+                    } else if (max !== null && num > max) {
+                        isValid = false;
+                        errorMessage = `${label} cannot exceed ${max}.`;
+                    }
+                }
+            }
+
+            // Apply error UI
+            if (!isValid) {
+                input.classList.add('is-invalid');
+                if (span) {
+                    span.textContent = errorMessage;
+                    span.classList.remove('d-none');
+                }
+            } else {
+                input.classList.remove('is-invalid');
+                if (span) {
+                    span.textContent = '';
+                }
+            }
+
+            return { isValid, errorMessage, label, element: input };
+        }
+
+        // Validate all required inputs in a specific step
+        function validateStep(stepId) {
+            const pane = document.getElementById(stepId);
+            if (!pane) return { isValid: true, errors: [] };
+
+            const inputs = pane.querySelectorAll('input[required], select[required], textarea[required]');
+            let stepValid = true;
+            const errors = [];
+            let firstInvalid = null;
+
+            inputs.forEach(input => {
+                const res = validateField(input);
+                if (!res.isValid) {
+                    stepValid = false;
+                    errors.push(res);
+                    if (!firstInvalid) firstInvalid = input;
+                }
+            });
+
+            return { isValid: stepValid, errors, firstInvalid };
+        }
+
+        // Function used by Next buttons
+        function goToNextStep(currentStepId, nextTabId) {
+            const result = validateStep(currentStepId);
+            updateTabBadges();
+
+            if (!result.isValid) {
+                if (result.firstInvalid) {
+                    result.firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    result.firstInvalid.focus();
+                }
+                return false;
+            }
+            switchTab(nextTabId);
+            return true;
+        }
+
+        // Update badge counts on all tabs
+        function updateTabBadges() {
+            const steps = [
+                { id: 'step1', badgeId: 'step1-badge' },
+                { id: 'step2', badgeId: 'step2-badge' },
+                { id: 'step3', badgeId: 'step3-badge' },
+                { id: 'step4', badgeId: 'step4-badge' }
+            ];
+
+            steps.forEach(s => {
+                const res = validateStep(s.id);
+                const badge = document.getElementById(s.badgeId);
+                if (badge) {
+                    if (res.errors.length > 0) {
+                        badge.textContent = `${res.errors.length} error${res.errors.length > 1 ? 's' : ''}`;
+                        badge.classList.remove('d-none');
+                    } else {
+                        badge.classList.add('d-none');
+                    }
+                }
+            });
+        }
+
+        // Form submission validation
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('admissionForm');
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                const steps = [
+                    { id: 'step1', tabId: 'step1-tab', badgeId: 'step1-badge', name: 'Step 1 (Personal Details)' },
+                    { id: 'step2', tabId: 'step2-tab', badgeId: 'step2-badge', name: 'Step 2 (Academic Scores)' },
+                    { id: 'step3', tabId: 'step3-tab', badgeId: 'step3-badge', name: 'Step 3 (Course Selection)' },
+                    { id: 'step4', tabId: 'step4-tab', badgeId: 'step4-badge', name: 'Step 4 (Documents & Submit)' }
+                ];
+
+                let allErrors = [];
+                let firstInvalidStep = null;
+                let firstInvalidInput = null;
+
+                steps.forEach(s => {
+                    const res = validateStep(s.id);
+                    const badge = document.getElementById(s.badgeId);
+                    if (badge) {
+                        if (res.errors.length > 0) {
+                            badge.textContent = `${res.errors.length} error${res.errors.length > 1 ? 's' : ''}`;
+                            badge.classList.remove('d-none');
+                        } else {
+                            badge.classList.add('d-none');
+                        }
+                    }
+
+                    if (!res.isValid) {
+                        allErrors = allErrors.concat(res.errors.map(err => ({ ...err, stepName: s.name, tabId: s.tabId })));
+                        if (!firstInvalidStep) {
+                            firstInvalidStep = s.tabId;
+                            firstInvalidInput = res.firstInvalid;
+                        }
+                    }
+                });
+
+                if (allErrors.length > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    // Render summary alert banner
+                    const banner = document.getElementById('validationSummaryBanner');
+                    const list = document.getElementById('validationSummaryList');
+                    const title = document.getElementById('validationSummaryTitle');
+
+                    if (banner && list) {
+                        title.textContent = `Please complete ${allErrors.length} required field${allErrors.length > 1 ? 's' : ''} before submitting:`;
+                        list.innerHTML = '';
+                        allErrors.forEach(err => {
+                            const li = document.createElement('li');
+                            li.className = 'mb-1';
+                            li.innerHTML = `<strong>${err.stepName}:</strong> <a href="javascript:void(0)" class="text-danger fw-semibold text-decoration-underline" onclick="focusField('${err.tabId}', '${err.element.id}')">${err.errorMessage}</a>`;
+                            list.appendChild(li);
+                        });
+                        banner.classList.remove('d-none');
+                    }
+
+                    // Switch to the first tab with an error
+                    if (firstInvalidStep) {
+                        switchTab(firstInvalidStep);
+                    }
+
+                    // Focus and scroll to first invalid field
+                    if (firstInvalidInput) {
+                        setTimeout(() => {
+                            firstInvalidInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                            firstInvalidInput.focus();
+                        }, 350);
+                    }
+
+                    return false;
+                }
+
+                // If valid, hide summary and proceed
+                dismissValidationSummary();
+                return true;
+            });
+
+            // Real-time error clearing when user fixes fields
+            const allInputs = form.querySelectorAll('input, select, textarea');
+            allInputs.forEach(input => {
+                input.addEventListener('input', function () {
+                    if (input.classList.contains('is-invalid')) {
+                        validateField(input);
+                        updateTabBadges();
+                    }
+                });
+
+                input.addEventListener('change', function () {
+                    validateField(input);
+                    updateTabBadges();
+                });
+            });
+        });
+
+        function updateCourses() {
+            const prog = document.getElementById('programTypeSelect').value;
+            const courseSelect = document.getElementById('courseSelect');
+            courseSelect.innerHTML = '';
+
+            let courses = [];
+            if (prog.includes('Undergraduate')) {
+                courses = [
+                    'B.Tech in Computer Science & Engineering',
+                    'B.Tech in Artificial Intelligence & Data Science',
+                    'B.Tech in Information Technology',
+                    'B.Tech in Electronics & Communication',
+                    'Bachelor of Computer Applications (BCA)',
+                    'Bachelor of Business Administration (BBA)',
+                    'B.Com (Honours in FinTech)'
+                ];
+            } else if (prog.includes('Postgraduate')) {
+                courses = [
+                    'Master of Business Administration (MBA)',
+                    'M.Tech in Software Engineering & AI',
+                    'M.Tech in VLSI & Embedded Systems',
+                    'Master of Computer Applications (MCA)'
+                ];
+            } else {
+                courses = [
+                    'Integrated B.Tech + M.Tech in Computer Science (5 Years)',
+                    'Integrated BBA + MBA (5 Years)'
+                ];
+            }
+
+            courses.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c;
+                opt.textContent = c;
+                courseSelect.appendChild(opt);
+            });
+        }
+    </script>
+}

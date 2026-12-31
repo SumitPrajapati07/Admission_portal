@@ -1,0 +1,650 @@
+@model List<Admission_Portal.Models.AdmissionApplication>
+@{
+    ViewData["Title"] = "Principal Admission Portal";
+    var currentStatus = ViewBag.CurrentStatus as string;
+    var currentSearch = ViewBag.CurrentSearch as string;
+
+    var principalDecisions = (ViewBag.PrincipalDecisions as List<Admission_Portal.Models.PrincipalDecision>) ?? new List<Admission_Portal.Models.PrincipalDecision>();
+    var selectedApps = Model.Where(a => a.Status == Admission_Portal.Models.ApplicationStatus.Selected).ToList();
+    var rejectedApps = Model.Where(a => a.Status == Admission_Portal.Models.ApplicationStatus.Rejected).ToList();
+    var pendingApps = Model.Where(a => a.Status == Admission_Portal.Models.ApplicationStatus.Submitted || a.Status == Admission_Portal.Models.ApplicationStatus.UnderReview).ToList();
+}
+
+<div class="container-fluid px-lg-5 py-4">
+    <!-- Clean Action Bar with Generate PDF Report -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-2 border-bottom">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark">Principal Scrutiny Console</h4>
+            <small class="text-muted">Manage student admissions and review official decision records</small>
+        </div>
+        <div>
+            <!-- PDF Report Export Dropdown -->
+            <div class="dropdown">
+                <button class="btn btn-danger dropdown-toggle fw-bold shadow-sm d-flex align-items-center gap-2 px-3 py-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-file-earmark-pdf-fill fs-5"></i>
+                    <span>Generate PDF Report</span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow border-0 p-2">
+                    <li><h6 class="dropdown-header text-uppercase small fw-bold">Official College PDF Reports</h6></li>
+                    <li>
+                        <a class="dropdown-item py-2 d-flex align-items-center gap-2" asp-action="DownloadReport" asp-route-statusFilter="" asp-route-search="@currentSearch">
+                            <i class="bi bi-file-earmark-text text-primary"></i>
+                            <div>
+                                <div class="fw-semibold">All Applicants Master Report</div>
+                                <small class="text-muted">Complete list of registered candidates</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item py-2 d-flex align-items-center gap-2" asp-action="DownloadReport" asp-route-statusFilter="Selected" asp-route-search="@currentSearch">
+                            <i class="bi bi-file-earmark-check text-success"></i>
+                            <div>
+                                <div class="fw-semibold text-success">Approved / Selected Merit List</div>
+                                <small class="text-muted">Candidates authorized for admission</small>
+                            </div>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item py-2 d-flex align-items-center gap-2" asp-action="DownloadReport" asp-route-statusFilter="Rejected" asp-route-search="@currentSearch">
+                            <i class="bi bi-file-earmark-x text-danger"></i>
+                            <div>
+                                <div class="fw-semibold text-danger">Rejected Candidates Report</div>
+                                <small class="text-muted">Ineligible / Disqualified applicant record</small>
+                            </div>
+                        </a>
+                    </li>
+                    @if (!string.IsNullOrEmpty(currentStatus))
+                    {
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item py-2 d-flex align-items-center gap-2" asp-action="DownloadReport" asp-route-statusFilter="@currentStatus" asp-route-search="@currentSearch">
+                                <i class="bi bi-funnel text-secondary"></i>
+                                <div>
+                                    <div class="fw-semibold">Export Current Filter View</div>
+                                    <small class="text-muted">Filtered by: @currentStatus</small>
+                                </div>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary KPI Cards: Total Applied, Approved, Rejected, Pending -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card card-glass p-3 border-start border-primary border-4 shadow-sm">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-bold">Total Students Applied</span>
+                        <h3 class="fw-bold mb-0 text-primary">@ViewBag.TotalCount</h3>
+                        <small class="text-muted">Through Application Form</small>
+                    </div>
+                    <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="bi bi-people-fill fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card card-glass p-3 border-start border-success border-4 shadow-sm">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-bold">Students Approved</span>
+                        <h3 class="fw-bold mb-0 text-success">@ViewBag.SelectedCount</h3>
+                        <small class="text-success fw-semibold">Offer Letters Ready</small>
+                    </div>
+                    <div class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="bi bi-check2-circle fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card card-glass p-3 border-start border-danger border-4 shadow-sm">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-bold">Students Rejected</span>
+                        <h3 class="fw-bold mb-0 text-danger">@ViewBag.RejectedCount</h3>
+                        <small class="text-danger fw-semibold">Disqualified / Ineligible</small>
+                    </div>
+                    <div class="rounded-circle bg-danger bg-opacity-10 text-danger d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="bi bi-x-circle fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card card-glass p-3 border-start border-warning border-4 shadow-sm">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <span class="text-muted small text-uppercase fw-bold">Pending Scrutiny</span>
+                        <h3 class="fw-bold mb-0 text-warning">@((int)ViewBag.SubmittedCount + (int)ViewBag.UnderReviewCount)</h3>
+                        <small class="text-muted">Awaiting Decision</small>
+                    </div>
+                    <div class="rounded-circle bg-warning bg-opacity-10 text-warning d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="bi bi-hourglass-split fs-4"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filters & Search Toolbar -->
+    <div class="card card-glass p-3 mb-4">
+        <form method="get" asp-action="Dashboard" class="row g-2 align-items-center">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" class="form-control border-start-0" placeholder="Search by applicant name, app no, course, email..." value="@currentSearch" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <select name="statusFilter" class="form-select">
+                    <option value="">-- All Application Statuses --</option>
+                    <option value="Submitted" selected="@(currentStatus == "Submitted")">Submitted (Pending Review)</option>
+                    <option value="UnderReview" selected="@(currentStatus == "UnderReview")">Under Active Scrutiny</option>
+                    <option value="Selected" selected="@(currentStatus == "Selected")">Selected (Approved by Principal)</option>
+                    <option value="Rejected" selected="@(currentStatus == "Rejected")">Rejected</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary-custom w-100 justify-content-center">
+                    <i class="bi bi-funnel"></i> Apply Filter
+                </button>
+            </div>
+            <div class="col-md-2 text-md-end">
+                <a asp-action="Dashboard" class="btn btn-outline-secondary w-100">
+                    <i class="bi bi-arrow-clockwise"></i> Reset
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Navigation Tabs for Principal Decisions & Master Pipeline -->
+    <div class="card card-glass p-0 mb-4 overflow-hidden border-0 shadow-sm">
+        <div class="bg-light border-bottom px-4 pt-3">
+            <ul class="nav nav-tabs card-header-tabs border-0" id="principalTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-bold text-dark px-4 py-3" id="decisions-tab" data-bs-toggle="tab" data-bs-target="#decisions-pane" type="button" role="tab">
+                        <i class="bi bi-journal-check me-2 text-primary"></i>Principal Decisions Table
+                        <span class="badge bg-primary ms-1">@principalDecisions.Count</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold text-secondary px-4 py-3" id="all-tab" data-bs-toggle="tab" data-bs-target="#all-pane" type="button" role="tab">
+                        <i class="bi bi-list-columns-reverse me-2"></i>All Applied Students
+                        <span class="badge bg-secondary bg-opacity-25 text-dark ms-1">@Model.Count</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold text-success px-4 py-3" id="approved-tab" data-bs-toggle="tab" data-bs-target="#approved-pane" type="button" role="tab">
+                        <i class="bi bi-check-circle-fill me-2 text-success"></i>Approved Students
+                        <span class="badge bg-success ms-1">@selectedApps.Count</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold text-danger px-4 py-3" id="rejected-tab" data-bs-toggle="tab" data-bs-target="#rejected-pane" type="button" role="tab">
+                        <i class="bi bi-x-circle-fill me-2 text-danger"></i>Rejected Students
+                        <span class="badge bg-danger ms-1">@rejectedApps.Count</span>
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold text-warning px-4 py-3" id="pending-tab" data-bs-toggle="tab" data-bs-target="#pending-pane" type="button" role="tab">
+                        <i class="bi bi-hourglass-top me-2 text-warning"></i>Pending Scrutiny
+                        <span class="badge bg-warning text-dark ms-1">@pendingApps.Count</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content p-4" id="principalTabsContent">
+            <!-- TAB 0: DEDICATED PRINCIPAL DECISIONS TABLE -->
+            <div class="tab-pane fade show active" id="decisions-pane" role="tabpanel">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1 text-dark"><i class="bi bi-journal-bookmark-fill text-primary me-2"></i>Principal Decisions Log & Official Audit Archive</h5>
+                        <p class="text-muted small mb-0">Record of all candidates approved or rejected by the Principal with merit ranks, remarks, and decision timestamps.</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <a asp-action="DownloadReport" asp-route-statusFilter="Selected" class="btn btn-outline-success btn-sm">
+                            <i class="bi bi-file-earmark-check me-1"></i> Export Approved List PDF
+                        </a>
+                        <a asp-action="DownloadReport" asp-route-statusFilter="Rejected" class="btn btn-outline-danger btn-sm">
+                            <i class="bi bi-file-earmark-x me-1"></i> Export Rejected List PDF
+                        </a>
+                    </div>
+                </div>
+
+                @if (principalDecisions.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle border">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>App Number</th>
+                                    <th>Student Name & Contact</th>
+                                    <th>Program / Course</th>
+                                    <th>Academic Scores</th>
+                                    <th>Principal Decision</th>
+                                    <th>Merit / Fee</th>
+                                    <th>Decided Date & By</th>
+                                    <th>Remarks</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{ var dIndex = 1; }
+                                @foreach (var dec in principalDecisions)
+                                {
+                                    <tr>
+                                        <td>@dIndex</td>
+                                        <td>
+                                            <span class="font-monospace fw-bold @(dec.Decision == Admission_Portal.Models.ApplicationStatus.Selected ? "text-success" : "text-danger")">
+                                                @dec.ApplicationNumber
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark">@dec.StudentName</div>
+                                            <small class="text-muted d-block">@dec.StudentEmail | @dec.StudentPhone</small>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">@dec.CourseName</div>
+                                            <small class="text-muted">@dec.Specialization</small>
+                                        </td>
+                                        <td>
+                                            <div><small class="text-muted">12th:</small> <strong class="text-success">@dec.TwelfthPercentage.ToString("F1")%</strong></div>
+                                            <div><small class="text-muted">10th:</small> <strong>@dec.TenthPercentage.ToString("F1")%</strong></div>
+                                        </td>
+                                        <td>
+                                            @if (dec.Decision == Admission_Portal.Models.ApplicationStatus.Selected)
+                                            {
+                                                <span class="badge bg-success px-2.5 py-1.5"><i class="bi bi-check-circle-fill me-1"></i> APPROVED</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger px-2.5 py-1.5"><i class="bi bi-x-circle-fill me-1"></i> REJECTED</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (dec.Decision == Admission_Portal.Models.ApplicationStatus.Selected)
+                                            {
+                                                <div class="fw-bold text-primary small">@(string.IsNullOrEmpty(dec.MeritRank) ? "Rank #" + (100 + dec.ApplicationId) : dec.MeritRank)</div>
+                                                <small class="text-muted">Fee: $@(dec.AdmissionFee.HasValue ? dec.AdmissionFee.Value.ToString("N0") : "2,450")</small>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted small">-</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            <div><small class="text-muted">@dec.DecidedAt.ToString("dd-MMM-yyyy HH:mm")</small></div>
+                                            <small class="text-secondary">@dec.DecidedBy</small>
+                                        </td>
+                                        <td>
+                                            <small class="fst-italic text-secondary">@(string.IsNullOrEmpty(dec.PrincipalRemarks) ? "Decision recorded by Principal" : dec.PrincipalRemarks)</small>
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="btn-group">
+                                                @if (dec.Decision == Admission_Portal.Models.ApplicationStatus.Selected)
+                                                {
+                                                    <a asp-action="DownloadLetter" asp-route-id="@dec.ApplicationId" class="btn btn-sm btn-success" title="Download Admission Offer Letter PDF">
+                                                        <i class="bi bi-file-earmark-pdf me-1"></i> PDF Letter
+                                                    </a>
+                                                }
+                                                <a asp-action="Review" asp-route-id="@dec.ApplicationId" class="btn btn-sm btn-outline-primary" title="Re-Review Application">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    dIndex++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5 bg-light rounded">
+                        <i class="bi bi-journal-x text-muted fs-1 d-block mb-2"></i>
+                        <h5 class="fw-bold">No Principal Decisions Recorded Yet</h5>
+                        <p class="text-muted small">When you approve or reject student applications from the review console or click "Quick Approve", records are stored here.</p>
+                    </div>
+                }
+            </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Master Applications List (@Model.Count)</h5>
+                    <a asp-action="DownloadReport" asp-route-statusFilter="@currentStatus" asp-route-search="@currentSearch" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-file-earmark-pdf me-1"></i> Export PDF Report
+                    </a>
+                </div>
+
+                @if (Model.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>App No</th>
+                                    <th>Student Details</th>
+                                    <th>Course Applied</th>
+                                    <th>Academic Scores</th>
+                                    <th>Submitted Date</th>
+                                    <th>Status / Decision</th>
+                                    <th class="text-end">Principal Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var app in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            <span class="font-monospace fw-bold text-primary">@app.ApplicationNumber</span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark">@app.FullName</div>
+                                            <small class="text-muted d-block">@app.Email | @app.PhoneNumber</small>
+                                            <small class="text-secondary">@app.Gender, @app.Category</small>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-indigo">@app.CourseName</div>
+                                            <small class="text-muted">@app.Specialization (@app.ProgramType)</small>
+                                        </td>
+                                        <td>
+                                            <div><small class="text-muted">12th:</small> <strong class="text-success">@app.TwelfthPercentage.ToString("F1")%</strong> (@app.TwelfthStream)</div>
+                                            <div><small class="text-muted">10th:</small> <strong>@app.TenthPercentage.ToString("F1")%</strong></div>
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">@app.SubmittedAt.ToString("dd MMM yyyy")</small>
+                                        </td>
+                                        <td>
+                                            @if (app.Status == Admission_Portal.Models.ApplicationStatus.Selected)
+                                            {
+                                                <span class="badge bg-success py-2 px-2"><i class="bi bi-check-circle-fill me-1"></i> Approved / Selected</span>
+                                            }
+                                            else if (app.Status == Admission_Portal.Models.ApplicationStatus.UnderReview)
+                                            {
+                                                <span class="badge bg-warning text-dark py-2 px-2"><i class="bi bi-hourglass-split me-1"></i> Under Review</span>
+                                            }
+                                            else if (app.Status == Admission_Portal.Models.ApplicationStatus.Rejected)
+                                            {
+                                                <span class="badge bg-danger py-2 px-2"><i class="bi bi-x-circle me-1"></i> Rejected</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-info text-dark py-2 px-2"><i class="bi bi-inbox-fill me-1"></i> Submitted</span>
+                                            }
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="btn-group">
+                                                <a asp-action="Review" asp-route-id="@app.Id" class="btn btn-sm btn-primary">
+                                                    <i class="bi bi-search me-1"></i> Review & Decide
+                                                </a>
+
+                                                @if (app.Status != Admission_Portal.Models.ApplicationStatus.Selected)
+                                                {
+                                                    <form asp-controller="Principal" asp-action="QuickApprove" asp-route-id="@app.Id" method="post" class="d-inline">
+                                                        @Html.AntiForgeryToken()
+                                                        <button type="submit" class="btn btn-sm btn-success" title="Quick 1-Click Select & Issue Admission">
+                                                            <i class="bi bi-check-lg"></i> Quick Approve
+                                                        </button>
+                                                    </form>
+                                                }
+                                                else
+                                                {
+                                                    <a asp-action="DownloadLetter" asp-route-id="@app.Id" class="btn btn-sm btn-outline-success" title="Download Generated PDF Letter">
+                                                        <i class="bi bi-file-earmark-pdf"></i>
+                                                    </a>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-inbox fs-1 text-muted d-block mb-2"></i>
+                        <h5 class="fw-bold">No Applications Found</h5>
+                        <p class="text-muted small">No applications matching your current filter criteria.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- TAB 2: APPROVED / SELECTED STUDENTS TABLE -->
+            <div class="tab-pane fade" id="approved-pane" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="fw-bold text-success mb-1"><i class="bi bi-check2-circle me-2"></i>Official Selected / Approved Students Roster (@selectedApps.Count)</h5>
+                        <p class="text-muted small mb-0">Students granted provisional admission by the Principal. Their official offer letters are generated and ready for download.</p>
+                    </div>
+                    <a asp-action="DownloadReport" asp-route-statusFilter="Selected" class="btn btn-success btn-sm">
+                        <i class="bi bi-file-earmark-pdf me-1"></i> Export Merit List PDF
+                    </a>
+                </div>
+
+                @if (selectedApps.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle border">
+                            <thead class="table-success table-opacity-50">
+                                <tr>
+                                    <th>App No</th>
+                                    <th>Candidate Name</th>
+                                    <th>Program / Branch</th>
+                                    <th>Merit Score</th>
+                                    <th>Rank & Fee</th>
+                                    <th>Decision Date</th>
+                                    <th>Principal Remarks</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var app in selectedApps)
+                                {
+                                    <tr>
+                                        <td>
+                                            <span class="font-monospace fw-bold text-success">@app.ApplicationNumber</span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark">@app.FullName</div>
+                                            <small class="text-muted">@app.Email | @app.PhoneNumber</small>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">@app.CourseName</div>
+                                            <small class="text-muted">@app.Specialization</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-success bg-opacity-25 text-success fw-bold px-2 py-1">12th: @app.TwelfthPercentage.ToString("F1")%</span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-primary small">@(string.IsNullOrEmpty(app.MeritRank) ? "Rank #" + (100 + app.Id) : app.MeritRank)</div>
+                                            <small class="text-muted">Fee: $@(app.AdmissionFee.HasValue ? app.AdmissionFee.Value.ToString("N0") : "2,450")</small>
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">@(app.ReviewedAt.HasValue ? app.ReviewedAt.Value.ToString("dd MMM yyyy") : "-")</small>
+                                        </td>
+                                        <td>
+                                            <small class="text-dark fst-italic">@(string.IsNullOrEmpty(app.PrincipalRemarks) ? "Provisionally Selected on Merit" : app.PrincipalRemarks)</small>
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="btn-group">
+                                                <a asp-action="DownloadLetter" asp-route-id="@app.Id" class="btn btn-sm btn-success" title="Download Official Admission Offer Letter PDF">
+                                                    <i class="bi bi-file-earmark-pdf me-1"></i> PDF Offer
+                                                </a>
+                                                <a asp-action="Review" asp-route-id="@app.Id" class="btn btn-sm btn-outline-primary" title="Re-Review Application">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5 bg-light rounded">
+                        <i class="bi bi-check-circle text-muted fs-1 d-block mb-2"></i>
+                        <h5 class="fw-bold">No Approved Students Yet</h5>
+                        <p class="text-muted small">Select applications from the review console or click "Quick Approve" to authorize admission.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- TAB 3: REJECTED STUDENTS TABLE -->
+            <div class="tab-pane fade" id="rejected-pane" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="fw-bold text-danger mb-1"><i class="bi bi-x-octagon me-2"></i>Rejected / Disqualified Applications Archive (@rejectedApps.Count)</h5>
+                        <p class="text-muted small mb-0">Record of applications disqualified or rejected during document scrutiny or eligibility verification.</p>
+                    </div>
+                    <a asp-action="DownloadReport" asp-route-statusFilter="Rejected" class="btn btn-danger btn-sm">
+                        <i class="bi bi-file-earmark-pdf me-1"></i> Export Rejected List PDF
+                    </a>
+                </div>
+
+                @if (rejectedApps.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle border">
+                            <thead class="table-danger table-opacity-50">
+                                <tr>
+                                    <th>App No</th>
+                                    <th>Applicant Name</th>
+                                    <th>Course Applied</th>
+                                    <th>Academic Scores</th>
+                                    <th>Rejection Date</th>
+                                    <th>Rejection Reason / Remarks</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var app in rejectedApps)
+                                {
+                                    <tr>
+                                        <td>
+                                            <span class="font-monospace fw-bold text-danger">@app.ApplicationNumber</span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark">@app.FullName</div>
+                                            <small class="text-muted">@app.Email | @app.PhoneNumber</small>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">@app.CourseName</div>
+                                            <small class="text-muted">@app.Specialization</small>
+                                        </td>
+                                        <td>
+                                            <small>12th: @app.TwelfthPercentage.ToString("F1")% | 10th: @app.TenthPercentage.ToString("F1")%</small>
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">@(app.ReviewedAt.HasValue ? app.ReviewedAt.Value.ToString("dd MMM yyyy") : "-")</small>
+                                        </td>
+                                        <td>
+                                            <span class="text-danger small fst-italic">@(string.IsNullOrEmpty(app.PrincipalRemarks) ? "Application does not meet current merit cutoff or eligibility criteria." : app.PrincipalRemarks)</span>
+                                        </td>
+                                        <td class="text-end">
+                                            <a asp-action="Review" asp-route-id="@app.Id" class="btn btn-sm btn-outline-secondary" title="Reconsider / Re-review Decision">
+                                                <i class="bi bi-arrow-counterclockwise me-1"></i> Re-Evaluate
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5 bg-light rounded">
+                        <i class="bi bi-shield-check text-success fs-1 d-block mb-2"></i>
+                        <h5 class="fw-bold">No Rejected Applications</h5>
+                        <p class="text-muted small">No applications have been rejected.</p>
+                    </div>
+                }
+            </div>
+
+            <!-- TAB 4: PENDING QUEUE -->
+            <div class="tab-pane fade" id="pending-pane" role="tabpanel">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="fw-bold text-warning mb-1"><i class="bi bi-hourglass-split me-2"></i>Pending Applications Queue (@pendingApps.Count)</h5>
+                        <p class="text-muted small mb-0">Applications submitted by candidates awaiting Principal review and decision.</p>
+                    </div>
+                </div>
+
+                @if (pendingApps.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>App No</th>
+                                    <th>Applicant Name</th>
+                                    <th>Course Applied</th>
+                                    <th>Academic Scores</th>
+                                    <th>Submitted Date</th>
+                                    <th class="text-end">Scrutiny Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var app in pendingApps)
+                                {
+                                    <tr>
+                                        <td>
+                                            <span class="font-monospace fw-bold text-primary">@app.ApplicationNumber</span>
+                                        </td>
+                                        <td>
+                                            <div class="fw-bold text-dark">@app.FullName</div>
+                                            <small class="text-muted">@app.Email | @app.PhoneNumber</small>
+                                        </td>
+                                        <td>
+                                            <div class="fw-semibold">@app.CourseName</div>
+                                            <small class="text-muted">@app.Specialization</small>
+                                        </td>
+                                        <td>
+                                            <div>12th: <strong class="text-success">@app.TwelfthPercentage.ToString("F1")%</strong></div>
+                                            <div><small class="text-muted">10th: @app.TenthPercentage.ToString("F1")%</small></div>
+                                        </td>
+                                        <td>
+                                            <small class="text-muted">@app.SubmittedAt.ToString("dd MMM yyyy")</small>
+                                        </td>
+                                        <td class="text-end">
+                                            <div class="btn-group">
+                                                <a asp-action="Review" asp-route-id="@app.Id" class="btn btn-sm btn-primary">
+                                                    <i class="bi bi-search me-1"></i> Review & Decide
+                                                </a>
+                                                <form asp-controller="Principal" asp-action="QuickApprove" asp-route-id="@app.Id" method="post" class="d-inline">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-sm btn-success" title="Quick 1-Click Approve">
+                                                        <i class="bi bi-check-lg"></i> Approve
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5 bg-light rounded">
+                        <i class="bi bi-check-all text-success fs-1 d-block mb-2"></i>
+                        <h5 class="fw-bold">All Submissions Reviewed!</h5>
+                        <p class="text-muted small">There are no pending applications in the review queue.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+

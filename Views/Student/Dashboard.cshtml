@@ -1,0 +1,249 @@
+@model List<Admission_Portal.Models.AdmissionApplication>
+@{
+    ViewData["Title"] = "Student Dashboard";
+    var student = ViewBag.Student as Admission_Portal.Models.User;
+}
+
+<div class="container py-4">
+    <!-- Welcome Header -->
+    <div class="card dashboard-banner p-4 mb-4">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <span class="badge mb-2 px-3 py-1" style="background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff;">Academic Session 2026 - 2027</span>
+                <h2 class="fw-bold mb-1 text-white">Welcome, @(student?.FullName ?? "Student")! 👋</h2>
+                <p class="text-white-50 mb-0">Manage your university application, track evaluation stages, and download your official admission letter.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <a asp-action="Apply" class="btn btn-warning fw-bold px-4 py-2 text-dark shadow">
+                    <i class="bi bi-pencil-square me-1"></i> New Admission Application
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats & Status Cards -->
+    @if (Model != null && Model.Any())
+    {
+        var latestApp = Model.First();
+        <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <!-- Active Application Card -->
+                <div class="card card-glass p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div>
+                            <span class="badge bg-light text-primary border mb-1">Active Application</span>
+                            <h4 class="fw-bold mb-0">@latestApp.CourseName</h4>
+                            <p class="text-muted small mb-0">Specialization: @latestApp.Specialization | Session: @latestApp.AcademicSession</p>
+                        </div>
+                        <div>
+                            @if (latestApp.Status == ApplicationStatus.Selected)
+                            {
+                                <span class="badge-status badge-selected fs-6">
+                                    <i class="bi bi-check-circle-fill"></i> Principal Selected & Approved
+                                </span>
+                            }
+                            else if (latestApp.Status == ApplicationStatus.UnderReview)
+                            {
+                                <span class="badge-status badge-underreview fs-6">
+                                    <i class="bi bi-hourglass-split"></i> Under Academic Scrutiny
+                                </span>
+                            }
+                            else if (latestApp.Status == ApplicationStatus.Rejected)
+                            {
+                                <span class="badge-status badge-rejected fs-6">
+                                    <i class="bi bi-x-circle-fill"></i> Application Not Selected
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge-status badge-submitted fs-6">
+                                    <i class="bi bi-send-check-fill"></i> Submitted & Processing
+                                </span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-light rounded-3 mb-4 border">
+                        <div class="row g-2 small">
+                            <div class="col-6 col-md-3">
+                                <span class="text-muted d-block">Application ID:</span>
+                                <strong class="text-primary font-monospace">@latestApp.ApplicationNumber</strong>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <span class="text-muted d-block">Submitted On:</span>
+                                <strong>@latestApp.SubmittedAt.ToString("dd MMM yyyy")</strong>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <span class="text-muted d-block">Program Level:</span>
+                                <strong>@latestApp.ProgramType</strong>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <span class="text-muted d-block">12th Score:</span>
+                                <strong class="text-success">@latestApp.TwelfthPercentage.ToString("F1")%</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Selected Celebration / Actions -->
+                    @if (latestApp.Status == ApplicationStatus.Selected)
+                    {
+                        <div class="celebration-box mb-3">
+                            <div class="row align-items-center">
+                                <div class="col-md-7">
+                                    <h5 class="fw-bold text-white mb-1"><i class="bi bi-trophy-fill text-warning me-2"></i> Congratulations! You are Selected!</h5>
+                                    <p class="small text-white-50 mb-0">The Principal has reviewed your application and granted provisional admission.</p>
+                                </div>
+                                <div class="col-md-5 text-md-end mt-2 mt-md-0">
+                                    <a asp-action="DownloadLetter" asp-route-id="@latestApp.Id" class="btn btn-light text-success fw-bold py-2 px-3 shadow">
+                                        <i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> Download Offer Letter (PDF)
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-action="Track" asp-route-id="@latestApp.Id" class="btn btn-primary-custom">
+                            <i class="bi bi-geo-alt-fill"></i> Track Live Status
+                        </a>
+                        <a asp-action="Details" asp-route-id="@latestApp.Id" class="btn btn-outline-custom">
+                            <i class="bi bi-eye"></i> View Full Application
+                        </a>
+                        <a asp-action="DownloadSummary" asp-route-id="@latestApp.Id" class="btn btn-outline-custom">
+                            <i class="bi bi-printer"></i> Download Form (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Action / Status Summary Widget -->
+            <div class="col-lg-4">
+                <div class="card card-glass p-4 h-100">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-check2-circle text-primary me-2"></i>Admission Milestones</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <div class="d-flex align-items-center gap-3 p-2 rounded-3 bg-light border">
+                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                                <i class="bi bi-check-lg"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold" style="font-size: 0.9rem;">Form Submitted</h6>
+                                <small class="text-muted">@latestApp.SubmittedAt.ToString("MMM dd, yyyy")</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3 p-2 rounded-3 @(latestApp.Status != ApplicationStatus.Submitted ? "bg-light border" : "bg-white")">
+                            <div class="rounded-circle @(latestApp.Status != ApplicationStatus.Submitted ? "bg-success text-white" : "bg-secondary bg-opacity-25 text-muted") d-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                                <i class="bi @(latestApp.Status != ApplicationStatus.Submitted ? "bi-check-lg" : "bi-circle")"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold" style="font-size: 0.9rem;">Academic Scrutiny</h6>
+                                <small class="text-muted">@(latestApp.Status != ApplicationStatus.Submitted ? "Verified" : "In Progress")</small>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-3 p-2 rounded-3 @(latestApp.Status == ApplicationStatus.Selected ? "bg-light border" : "bg-white")">
+                            <div class="rounded-circle @(latestApp.Status == ApplicationStatus.Selected ? "bg-success text-white" : "bg-secondary bg-opacity-25 text-muted") d-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                                <i class="bi @(latestApp.Status == ApplicationStatus.Selected ? "bi-award-fill" : "bi-circle")"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold" style="font-size: 0.9rem;">Principal Approval</h6>
+                                <small class="text-muted">@(latestApp.Status == ApplicationStatus.Selected ? "Approved & Letter Issued" : "Awaiting Decision")</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <div class="d-grid gap-2">
+                        <a asp-action="Track" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-sliders me-1"></i> Interactive Tracker Timeline
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Previous / All Submissions Table -->
+        <div class="card card-glass p-4">
+            <h5 class="fw-bold mb-3">All Submitted Applications</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Application No</th>
+                            <th>Program / Course</th>
+                            <th>Applied On</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var app in Model)
+                        {
+                            <tr>
+                                <td><span class="font-monospace fw-bold text-primary">@app.ApplicationNumber</span></td>
+                                <td>
+                                    <div class="fw-bold">@app.CourseName</div>
+                                    <small class="text-muted">@app.Specialization</small>
+                                </td>
+                                <td>@app.SubmittedAt.ToString("MMM dd, yyyy")</td>
+                                <td>
+                                    @if (app.Status == ApplicationStatus.Selected)
+                                    {
+                                        <span class="badge bg-success"><i class="bi bi-check-circle-fill me-1"></i> Selected by Principal</span>
+                                    }
+                                    else if (app.Status == ApplicationStatus.UnderReview)
+                                    {
+                                        <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i> Under Review</span>
+                                    }
+                                    else if (app.Status == ApplicationStatus.Rejected)
+                                    {
+                                        <span class="badge bg-danger"><i class="bi bi-x-circle-fill me-1"></i> Rejected</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-info text-dark"><i class="bi bi-send-check me-1"></i> Submitted</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a asp-action="Track" asp-route-id="@app.Id" class="btn btn-outline-primary" title="Track Status">
+                                            <i class="bi bi-geo-alt"></i> Track
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@app.Id" class="btn btn-outline-secondary" title="View Details">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        @if (app.Status == ApplicationStatus.Selected)
+                                        {
+                                            <a asp-action="DownloadLetter" asp-route-id="@app.Id" class="btn btn-success" title="Download Admission Letter">
+                                                <i class="bi bi-download me-1"></i> Letter (PDF)
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Empty State -->
+        <div class="card card-glass text-center p-5">
+            <div class="brand-icon mx-auto mb-3" style="width: 64px; height: 64px; font-size: 2rem;">
+                <i class="bi bi-folder-plus"></i>
+            </div>
+            <h3 class="fw-bold mb-2">No Application Submitted Yet</h3>
+            <p class="text-muted mx-auto mb-4" style="max-width: 500px;">
+                Admissions for 2026-2027 are currently active. Fill out our simple online form to apply for undergraduate and postgraduate degree programs.
+            </p>
+            <div>
+                <a asp-action="Apply" class="btn btn-primary-custom py-2 px-4 fs-6">
+                    <i class="bi bi-pencil-square"></i> Fill Admission Application Form
+                </a>
+            </div>
+        </div>
+    }
+</div>
